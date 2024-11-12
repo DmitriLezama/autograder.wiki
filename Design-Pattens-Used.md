@@ -1,7 +1,7 @@
 # Strategy Pattern
 The strategy pattern is a behavioral design pattern for selecting an algorithm's behavior at runtime by defining a family of algorithms and making them interchangeable by encapsulation allowing the algorithm to vary independently from the clients that use them.
 ## Usage in Project
-The pattern is used to load the mark scheme weightings from a `mark_scheme.yaml` file by allowing for multiple ways to load the weightings since parsing the yaml file and loading can be done in a variety of ways.
+The pattern is used to load the mark scheme weightings from a `mark_scheme.yaml` file by allowing for multiple ways to load the weightings.
 ## Interface
 The `MarkSchemeLoaderStrategy` interface defines a `loadWeightings()` method for loading mark scheme weightings from the `mark_scheme.yaml` file. Any class which loads weightings must implement this interface.
 ```java
@@ -30,14 +30,14 @@ public class MarkSchemeLoader implements MarkSchemeLoaderStrategy {
 The command pattern is a behavior design pattern that turns a request into an object containing all request details allowing for parameterization of the request.
 ## Usage in Project
 The command pattern is used for the compilation of java source files, for which the compilation of each file is a request made.
-### Interface
-The `CompileCommand` interface specifies the compile method which returns if the file was compiled
+## Interface
+The `CompileCommand` interface specifies the compile method which returns if the file was compiled 
 ```java
 public interface CompileCommand {
     public abstract boolean compile();
 }
 ```
-### Implementation of Interface
+## Implementation of Interface
 The `JavaCompileCommand` class is a realization of the interface and provides the specific logic for conpiling Java source files within a specific directory
 ```java
 public class JavaCompileCommand implements CompileCommand {
@@ -71,3 +71,29 @@ public class JavaCompileCommand implements CompileCommand {
     }
 ```
 
+#Facade
+The Facade Pattern is a structural design pattern that offers a simplified interface to a complex set of classes, libraries, or frameworks. It acts as a high-level interface that makes the subsystem easier to use by hiding its internal complexities. This pattern promotes loose coupling between the client and the subsystem, improving code readability and maintainability.
+## Usage in Project
+The pattern is used to provide a simple interface for grading student submissions 
+## Interface
+The `Facade` interface specifies the `processSubmissions()` method for submission processing
+```java
+public interface Facade {
+    public void processSubmissions(String zipFilePath);
+}
+```
+## Implementation of Interface
+```java
+public class GradingFacade implements Facade {
+    private final AbstractGradeFactory gradeFactory = new GradeFactory();
+    private final PDF pdf = new PDFGenerator();
+    public void processSubmissions(String zipFilePath) {
+        List<String> studentSubmissions = SubmissionExtractor.extractSubmissions(zipFilePath);
+        for (String studentSubmission : studentSubmissions) {
+            Submission.resetInstance(studentSubmission);
+            AssignmentDetails result = this.processSubmission(studentSubmission);
+            System.out.println(result.toString());
+            pdf.generate(result);
+        }
+    }
+```
