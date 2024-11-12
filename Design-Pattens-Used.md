@@ -1,9 +1,9 @@
-* Strategy
-* Command
-* Facade
-* Factory
-* Template
-* Singleton
+* [Strategy](https://github.com/DmitriLezama/autograder/wiki/Design-Pattens-Used#strategy-pattern)
+* [Command](https://github.com/DmitriLezama/autograder/wiki/Design-Patterns-Used#command-pattern)
+* [Facade](https://github.com/DmitriLezama/autograder/wiki/Design-Pattens-Used#facade-pattern)
+* [Factory](https://github.com/DmitriLezama/autograder/wiki/Design-Pattens-Used#factory-pattern
+* [Template](https://github.com/DmitriLezama/autograder/wiki/Design-Pattens-Used#template-pattern)
+* [Singleton](https://github.com/DmitriLezama/autograder/wiki/Design-Pattens-Used#singleton-pattern)
 
 # Strategy Pattern
 The Strategy pattern is a behavioral design pattern for selecting an algorithm's behavior at runtime by defining a family of algorithms and making them interchangeable by encapsulation allowing the algorithm to vary independently from the clients that use them.The pattern is used to load the mark scheme weightings from a `mark_scheme.yaml` file by allowing for multiple ways to load the weightings.
