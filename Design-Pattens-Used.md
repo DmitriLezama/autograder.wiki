@@ -1,14 +1,14 @@
 # Strategy Pattern
 The Strategy pattern is a behavioral design pattern for selecting an algorithm's behavior at runtime by defining a family of algorithms and making them interchangeable by encapsulation allowing the algorithm to vary independently from the clients that use them.The pattern is used to load the mark scheme weightings from a `mark_scheme.yaml` file by allowing for multiple ways to load the weightings.
 ## Abstraction
-The `MarkSchemeLoaderStrategy` interface defines a `loadWeightings()` method for loading mark scheme weightings from the `mark_scheme.yaml` file. Any class which loads weightings must implement this interface.
+The `MarkSchemeLoaderStrategy` interface defines a `loadWeightings()` method for loading mark scheme weightings from `mark_scheme.yaml`.Any class which loads weightings must implement this interface.
 ```java
 public interface MarkSchemeLoaderStrategy {
     public abstract Map<String, Map<String, Integer>> loadWeightings();
 }
 ```
 ## Realization
-`MarkSchemeLoader` is a realization of the interface and provides the specific logic for loading mark scheme weightings
+`MarkSchemeLoader` is a realization of the interface and provides the specific logic for loading mark scheme weightings.
 ```java
 public class MarkSchemeLoader implements MarkSchemeLoaderStrategy {
     public Map<String, Map<String, Integer>> loadWeightings() {
@@ -25,7 +25,7 @@ public class MarkSchemeLoader implements MarkSchemeLoaderStrategy {
 ```
 
 # Command Pattern
-The command pattern is a behavior design pattern that turns a request into an object containing all request details allowing for parameterization of the request.The pattern is used for the compilation of java source files, for which the compilation of each file is a request made.
+The command pattern is a behavioral design pattern that turns a request into an object containing all request details, allowing for parameterization of the request.The pattern is used for the compilation of java source files.The compiling of each file is a request made.
 ## Abstraction
 The `CompileCommand` interface specifies the compile method which returns if the file was compiled 
 ```java
@@ -34,7 +34,7 @@ public interface CompileCommand {
 }
 ```
 ## Realization
-The `JavaCompileCommand` class is a realization of the interface and provides the specific logic for conpiling Java source files within a specific directory
+The `JavaCompileCommand` class is a realization of the interface and provides the specific logic for conpiling Java source files in a directory.
 ```java
 public class JavaCompileCommand implements CompileCommand {
 @Override
@@ -67,7 +67,7 @@ public class JavaCompileCommand implements CompileCommand {
     }
 ```
 
-#Facade
+# Facade Pattern
 The Facade Pattern is a structural design pattern that offers a simplified interface to a complex set of classes, libraries, or frameworks. It acts as a high-level interface that makes the subsystem easier to use by hiding its internal complexities. This pattern promotes loose coupling between the client and the subsystem, improving code readability and maintainability. The pattern is used to provide a simple interface for grading student submissions 
 ## Abstraction
 The `Facade` interface specifies the `processSubmissions()` method. Realizations which process submissions must implement this method
@@ -92,7 +92,7 @@ public class GradingFacade implements Facade {
         }
     }
 ```
-# Factory 
+# Factory Pattern
 The Factory Pattern is a creational design pattern that provides an interface for creating objects in a superclass but allows subclasses to alter the type of objects that will be created. It encapsulates the object creation process, enabling the system to be independent of how its objects are created, composed, and represented. The pattern is used in this project to create different subclasses of `GradeTemplate`
 ## Abstraction
 The `Factory<T>` interface specifies the `<T>createItems(List<Result> results)` and the `T createItem(Result result, int index)` methods. Any Factory class which creates item lists or an item should implement these methods
