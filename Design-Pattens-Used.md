@@ -188,7 +188,7 @@ public abstract class GradeTemplate implements Grade {
 }
 ```
 ## Realization
-There are many realizations for `GradeTemplate` one of which is `ChatBotGeneratorGrade` where `allocateWeightings()` and `allocateFeedback()` is overridden from the superclass to implement behavior specific to grading a ChatBotGenerator class in a submissions
+There are many realizations for `GradeTemplate` one of which is `ChatBotGeneratorGrade` where `allocateWeightings()` and `allocateFeedback()` is overridden from the superclass to implement behavior specific to grading a ChatBotGenerator class in a submission.
 ```java
 package com.gophers.structures.grades;
 
@@ -216,3 +216,22 @@ public class ChatBotGeneratorGrade extends GradeTemplate {
 		}
 	}
 }
+# Singleton Pattern
+The Singleton pattern is a structural pattern which ensures a class only has one instance throughout the application's lifecycle and provides a global access point to the instance. The pattern is used in this project to ensure only a single submission exists at any given time, preventing grading clashes by handling each submission separately
+## Implementation
+the `Submission` class ensures that only one instance is available to the application at any time by holding that instance as a private static variable and only creates a new instance if the current instance is null
+```java
+public class Submission {
+    private static boolean isCompiled;
+    private static Submission instance;
+    private static String submissionDirectory;
+    private static URLClassLoader classLoader;
+
+     public static Submission getInstance(String submissionDirectory) {
+        if (instance == null)
+            instance = new Submission(submissionDirectory);
+        return instance;
+    }
+```
+it also provides a `resetInstance()` to make sure that when a submission is completely processed, it can be replaced with another submission.
+
