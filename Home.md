@@ -8,6 +8,6 @@ The Gophers team:
 * Brandon Chandoo (Dev / Docs)
 * Anderson Singh (Dev / Testing) 
 * Keshan Williams (Testing / Docs) 
+are responsible for the production of the autograder used to mark assignments from Object Oriented Programming 1 (COMP 2603) 
 
-are responsible for the production of the autograder meant to mark assignments from Object Oriented Programming 1 (COMP 2603) 
-
+[Design Patterns Used](https://github.com/DmitriLezama/autograder/wiki/Design-Pattens-Used)
