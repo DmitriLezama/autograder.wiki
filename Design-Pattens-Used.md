@@ -1,3 +1,10 @@
+* Strategy
+* Command
+* Facade
+* Factory
+* Template
+* Singleton
+
 # Strategy Pattern
 The Strategy pattern is a behavioral design pattern for selecting an algorithm's behavior at runtime by defining a family of algorithms and making them interchangeable by encapsulation allowing the algorithm to vary independently from the clients that use them.The pattern is used to load the mark scheme weightings from a `mark_scheme.yaml` file by allowing for multiple ways to load the weightings.
 ## Abstraction
