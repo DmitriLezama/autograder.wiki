@@ -1,11 +1,16 @@
 # Strategy Pattern
 The strategy pattern is a behavioral design pattern for selecting an algorithm's behavior at runtime by defining a family of algorithms and making them interchangeable by encapsulation allowing the algorithm to vary independently from the clients that use them.
 ## Usage in Project
-The strategy pattern is used to load the mark scheme weightings from a `mark_scheme.yaml` file by allowing for multiple ways to load the weightings
+The pattern is used to load the mark scheme weightings from a `mark_scheme.yaml` file by allowing for multiple ways to load the weightings since parsing the yaml file and loading can be done in a variety of ways.
 ## Interface
 The `MarkSchemeLoaderStrategy` interface defines a `loadWeightings()` method for loading mark scheme weightings from the `mark_scheme.yaml` file. Any class which loads weightings must implement this interface.
+```java
+public interface MarkSchemeLoaderStrategy {
+    public abstract Map<String, Map<String, Integer>> loadWeightings();
+}
+```
 ## Implementation of Interface
-`MarkSchemeLoader` is a realization of the `MarkSchemeLoaderStrategy` and provides the specific logic for loading mark scheme weightings
+`MarkSchemeLoader` is a realization of the interface and provides the specific logic for loading mark scheme weightings
 ```java
 public class MarkSchemeLoader implements MarkSchemeLoaderStrategy {
     public Map<String, Map<String, Integer>> loadWeightings() {
@@ -21,4 +26,48 @@ public class MarkSchemeLoader implements MarkSchemeLoaderStrategy {
 }
 ```
 
-#
+# Command Pattern
+The command pattern is a behavior design pattern that turns a request into an object containing all request details allowing for parameterization of the request.
+## Usage in Project
+The command pattern is used for the compilation of java source files, for which the compilation of each file is a request made.
+### Interface
+The `CompileCommand` interface specifies the compile method which returns if the file was compiled
+```java
+public interface CompileCommand {
+    public abstract boolean compile();
+}
+```
+### Implementation of Interface
+The `JavaCompileCommand` class is a realization of the interface and provides the specific logic for conpiling Java source files within a specific directory
+```java
+public class JavaCompileCommand implements CompileCommand {
+@Override
+    public boolean compile() {
+        JavaCompiler compiler = ToolProvider.getSystemJavaCompiler();
+        if (compiler == null)
+            return false;
+
+        File directory = new File(submissionDirectory);
+        List<String> javaFiles = new ArrayList<>();
+
+        if (!directory.exists() || !directory.isDirectory())
+            return false;
+        for (File file : directory.listFiles())
+            if (file.isFile() && file.getName().endsWith(".java"))
+                javaFiles.add(file.getPath());
+
+        if (javaFiles.isEmpty()) {
+            System.out.println("No Java source files found for compilation.");
+            return false;
+        }
+
+        List<String> compilerArgs = new ArrayList<String>();
+        compilerArgs.add("-classpath");
+        compilerArgs.add(submissionDirectory);
+        compilerArgs.addAll(javaFiles);
+        String[] argsArray = compilerArgs.toArray(new String[0]);
+        int compilationResult = compiler.run(null, null, null, argsArray);
+        return compilationResult == 0;
+    }
+```
+
