@@ -12,3 +12,4 @@ are responsible for the production of the autograder used to mark assignments fr
 
 ## Contents
 [Design Patterns Used](https://github.com/DmitriLezama/autograder/wiki/Design-Pattens-Used)
+[Functional and Non Functional Requirements](https://github.com/DmitriLezama/autograder/wiki/Functional-and-Non-Functional-Requirements)
