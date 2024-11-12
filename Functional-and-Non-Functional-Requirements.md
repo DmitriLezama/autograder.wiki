@@ -22,4 +22,16 @@
 ## Data Management
 * The system should store data related to submissions, grades and student information
 
- 
+# Non Functional Requirements 
+## Performance
+The system should process submissions efficiently and handle large batches of submissions without significant delay
+## Scalability
+The system should be able to handle an increasing number of student submissions ( or large zip files containing student submissions)
+## Portability
+The system should be usable across multiple operating systems( Windows, MacOS, Linux, etc...) 
+## Reliability
+The system should have robust error handling and logging mechanisms
+## Usability
+The system should be user friendly to system administrators, lecturers and teaching assistants
+## Maintainability
+The system should be easy to maintain and update
