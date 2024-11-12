@@ -31,16 +31,16 @@ public class MarkSchemeLoader implements MarkSchemeLoaderStrategy {
 }
 ```
 
-# Command Pattern
+## Command Pattern
 The command pattern is a behavioral design pattern that turns a request into an object containing all request details, allowing for parameterization of the request.The pattern is used for the compilation of java source files.The compiling of each file is a request made.
-## Abstraction
+### Abstraction
 The `CompileCommand` interface specifies the compile method which returns if the file was compiled 
 ```java
 public interface CompileCommand {
     public abstract boolean compile();
 }
 ```
-## Realization
+### Realization
 The `JavaCompileCommand` class is a realization of the interface and provides the specific logic for conpiling Java source files in a directory.
 ```java
 public class JavaCompileCommand implements CompileCommand {
@@ -74,16 +74,16 @@ public class JavaCompileCommand implements CompileCommand {
     }
 ```
 
-# Facade Pattern
+## Facade Pattern
 The Facade Pattern is a structural design pattern that offers a simplified interface to a complex set of classes, libraries, or frameworks. It acts as a high-level interface that makes the subsystem easier to use by hiding its internal complexities. This pattern promotes loose coupling between the client and the subsystem, improving code readability and maintainability. The pattern is used to provide a simple interface for grading student submissions 
-## Abstraction
+### Abstraction
 The `Facade` interface specifies the `processSubmissions()` method. Realizations which process submissions must implement this method
 ```java
 public interface Facade {
     public void processSubmissions(String zipFilePath);
 }
 ```
-## Realization
+### Realization
 `GradingFacade` is a realization which provides the simplified interface for the processing of submission. Here, `processSubmissions(String zipFilePath)` processes the submissions in `submissions.zip` 
 ```java
 public class GradingFacade implements Facade {
@@ -99,9 +99,9 @@ public class GradingFacade implements Facade {
         }
     }
 ```
-# Factory Pattern
+## Factory Pattern
 The Factory Pattern is a creational design pattern that provides an interface for creating objects in a superclass but allows subclasses to alter the type of objects that will be created. It encapsulates the object creation process, enabling the system to be independent of how its objects are created, composed, and represented. The pattern is used in this project to create different subclasses of `GradeTemplate`
-## Abstraction
+### Abstraction
 The `Factory<T>` interface specifies the `<T>createItems(List<Result> results)` and the `T createItem(Result result, int index)` methods. Any Factory class which creates item lists or an item should implement these methods
 ```java
 public interface Factory<T> {
@@ -110,7 +110,7 @@ public interface Factory<T> {
 
 ```
 The generic type allows the factory to create objects of any specified type promoting reusability.
-## Realization
+### Realization
 `GradeFactory` is a realization which provides the concrete implementation for creating subclasses of `GradeTemplate` 
 ```java
 public class GradeFactory extends AbstractGradeFactory {
@@ -134,10 +134,10 @@ public class GradeFactory extends AbstractGradeFactory {
 }
 ```
 
-# Template Pattern
+## Template Pattern
 The Template Pattern is a behavioral design pattern that defines the program skeleton of an algorithm in an operation, deferring some steps to subclasses. It lets subclasses redefine certain steps of an algorithm without changing its structure. This pattern is particularly useful when multiple classes share a common algorithm structure but differ in specific steps. The template is used in the project to define a template for each type of grade to be made.
 
-## Abstraction
+### Abstraction
 `GradeTemplate` is the abstract class specifying the shared details of each specific grade. Each subclass of the template will inherit all its state and methods and will be able to slightly override them
 ```java
 package com.gophers.structures.grades;
@@ -194,7 +194,7 @@ public abstract class GradeTemplate implements Grade {
     protected abstract void allocateFeedback();
 }
 ```
-## Realization
+### Realization
 There are many realizations for `GradeTemplate` one of which is `ChatBotGeneratorGrade` where `allocateWeightings()` and `allocateFeedback()` is overridden from the superclass to implement behavior specific to grading a ChatBotGenerator class in a submission.
 ```java
 package com.gophers.structures.grades;
@@ -223,9 +223,9 @@ public class ChatBotGeneratorGrade extends GradeTemplate {
 		}
 	}
 }
-# Singleton Pattern
+## Singleton Pattern
 The Singleton pattern is a structural pattern which ensures a class only has one instance throughout the application's lifecycle and provides a global access point to the instance. The pattern is used in this project to ensure only a single submission exists at any given time, preventing grading clashes by handling each submission separately
-## Implementation
+### Implementation
 the `Submission` class ensures that only one instance is available to the application at any time by holding that instance as a private static variable and only creates a new instance if the current instance is null
 ```java
 public class Submission {
