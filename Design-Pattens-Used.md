@@ -5,16 +5,16 @@
 * [Template](https://github.com/DmitriLezama/autograder/wiki/Design-Pattens-Used#template-pattern)
 * [Singleton](https://github.com/DmitriLezama/autograder/wiki/Design-Pattens-Used#singleton-pattern)
 
-# Strategy Pattern
+## Strategy Pattern
 The Strategy pattern is a behavioral design pattern for selecting an algorithm's behavior at runtime by defining a family of algorithms and making them interchangeable by encapsulation allowing the algorithm to vary independently from the clients that use them.The pattern is used to load the mark scheme weightings from a `mark_scheme.yaml` file by allowing for multiple ways to load the weightings.
-## Abstraction
+### Abstraction
 The `MarkSchemeLoaderStrategy` interface defines a `loadWeightings()` method for loading mark scheme weightings from `mark_scheme.yaml`.Any class which loads weightings must implement this interface.
 ```java
 public interface MarkSchemeLoaderStrategy {
     public abstract Map<String, Map<String, Integer>> loadWeightings();
 }
 ```
-## Realization
+### Realization
 `MarkSchemeLoader` is a realization of the interface and provides the specific logic for loading mark scheme weightings.
 ```java
 public class MarkSchemeLoader implements MarkSchemeLoaderStrategy {
