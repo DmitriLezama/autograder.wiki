@@ -103,6 +103,35 @@ The Factory Pattern is a creational design pattern that provides an interface fo
 ## Usage in Project
 The pattern is used in this project to create different subclasses of `GradeTemplate`
 ## Interface
-The `Factory<T>` interface specifies the `<T>createItems(List<Result> results)` and the `T createItem(Result result, int index)` methods. The generic type allows the factory to create objects of any specified type promoting reusability. Any Factory class which creates lists of items must implement these methods
+The `Factory<T>` interface specifies the `<T>createItems(List<Result> results)` and the `T createItem(Result result, int index)` methods. Any Factory class which creates item lists or an item should implement these methods
+```java
+public interface Factory<T> {
+    public abstract List<T> createItems(List<Result> results);
+    public abstract T createItem(Result result, int index);
+
+```
+The generic type allows the factory to create objects of any specified type promoting reusability.
 ## Implementation of Interface
 `GradeFactory` is a realization which provides the concrete implementation for creating subclasses of `GradeTemplate` 
+```java
+public class GradeFactory extends AbstractGradeFactory {
+    @Override
+    public Grade createItem(Result result, int index) {
+        switch (index) {
+            case Constants.PROGRAM_GRADE_INDEX:
+                return new ProgramGrade(result);
+            case Constants.CHATBOT_GENERATOR_GRADE_INDEX:
+                return new ChatBotGeneratorGrade(result);
+            case Constants.CHATBOT_GRADE_INDEX:
+                return new ChatBotGrade(result);
+            case Constants.CHATBOT_PLATFORM_GRADE_INDEX:
+                return new ChatBotPlatformGrade(result);
+            case Constants.CHATBOT_SIMULATION_GRADE_INDEX:
+                return new ChatBotSimulationGrade(result);
+            default:
+                throw new IllegalArgumentException("Unexpected index: " + index);
+        }
+    }
+}
+```
+
