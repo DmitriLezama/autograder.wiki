@@ -1,7 +1,7 @@
 * [Strategy](https://github.com/DmitriLezama/autograder/wiki/Design-Pattens-Used#strategy-pattern)
 * [Command](https://github.com/DmitriLezama/autograder/wiki/Design-Patterns-Used#command-pattern)
 * [Facade](https://github.com/DmitriLezama/autograder/wiki/Design-Pattens-Used#facade-pattern)
-* [Factory](https://github.com/DmitriLezama/autograder/wiki/Design-Pattens-Used#factory-pattern
+* [Factory](https://github.com/DmitriLezama/autograder/wiki/Design-Pattens-Used#factory-pattern)
 * [Template](https://github.com/DmitriLezama/autograder/wiki/Design-Pattens-Used#template-pattern)
 * [Singleton](https://github.com/DmitriLezama/autograder/wiki/Design-Pattens-Used#singleton-pattern)
 
