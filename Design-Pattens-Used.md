@@ -1,5 +1,5 @@
 # Strategy Pattern
-The strategy pattern is a behavioral design pattern for selecting an algorithm's behavior at runtime by defining a family of algorithms and making them interchangeable by encapsulation allowing the algorithm to vary independently from the clients that use them.
+The Strategy pattern is a behavioral design pattern for selecting an algorithm's behavior at runtime by defining a family of algorithms and making them interchangeable by encapsulation allowing the algorithm to vary independently from the clients that use them.
 ## Usage in Project
 The pattern is used to load the mark scheme weightings from a `mark_scheme.yaml` file by allowing for multiple ways to load the weightings.
 ## Interface
@@ -9,7 +9,7 @@ public interface MarkSchemeLoaderStrategy {
     public abstract Map<String, Map<String, Integer>> loadWeightings();
 }
 ```
-## Implementation of Interface
+## Implementation
 `MarkSchemeLoader` is a realization of the interface and provides the specific logic for loading mark scheme weightings
 ```java
 public class MarkSchemeLoader implements MarkSchemeLoaderStrategy {
@@ -29,7 +29,7 @@ public class MarkSchemeLoader implements MarkSchemeLoaderStrategy {
 # Command Pattern
 The command pattern is a behavior design pattern that turns a request into an object containing all request details allowing for parameterization of the request.
 ## Usage in Project
-The command pattern is used for the compilation of java source files, for which the compilation of each file is a request made.
+The pattern is used for the compilation of java source files, for which the compilation of each file is a request made.
 ## Interface
 The `CompileCommand` interface specifies the compile method which returns if the file was compiled 
 ```java
@@ -37,7 +37,7 @@ public interface CompileCommand {
     public abstract boolean compile();
 }
 ```
-## Implementation of Interface
+## Implementation
 The `JavaCompileCommand` class is a realization of the interface and provides the specific logic for conpiling Java source files within a specific directory
 ```java
 public class JavaCompileCommand implements CompileCommand {
@@ -76,13 +76,14 @@ The Facade Pattern is a structural design pattern that offers a simplified inter
 ## Usage in Project
 The pattern is used to provide a simple interface for grading student submissions 
 ## Interface
-The `Facade` interface specifies the `processSubmissions()` method for submission processing
+The `Facade` interface specifies the `processSubmissions()` method. Realizations which process submissions must implement this method
 ```java
 public interface Facade {
     public void processSubmissions(String zipFilePath);
 }
 ```
-## Implementation of Interface
+## Implementation
+`GradingFacade` is a realization which provides the simplified interface for the processing of submission. Here, `processSubmissions(String zipFilePath)` processes the submissions in `submissions.zip` 
 ```java
 public class GradingFacade implements Facade {
     private final AbstractGradeFactory gradeFactory = new GradeFactory();
@@ -97,3 +98,11 @@ public class GradingFacade implements Facade {
         }
     }
 ```
+# Factory 
+The Factory Pattern is a creational design pattern that provides an interface for creating objects in a superclass but allows subclasses to alter the type of objects that will be created. It encapsulates the object creation process, enabling the system to be independent of how its objects are created, composed, and represented.
+## Usage in Project
+The pattern is used in this project to create different subclasses of `GradeTemplate`
+## Interface
+The `Factory<T>` interface specifies the `<T>createItems(List<Result> results)` and the `T createItem(Result result, int index)` methods. The generic type allows the factory to create objects of any specified type promoting reusability. Any Factory class which creates lists of items must implement these methods
+## Implementation of Interface
+`GradeFactory` is a realization which provides the concrete implementation for creating subclasses of `GradeTemplate` 
