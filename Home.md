@@ -10,4 +10,5 @@ The Gophers team:
 * Keshan Williams (Testing / Docs) 
 are responsible for the production of the autograder used to mark assignments from Object Oriented Programming 1 (COMP 2603) 
 
+## Contents
 [Design Patterns Used](https://github.com/DmitriLezama/autograder/wiki/Design-Pattens-Used)
