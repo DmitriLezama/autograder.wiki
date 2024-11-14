@@ -6,16 +6,19 @@
 * [Singleton](https://github.com/DmitriLezama/autograder/wiki/Design-Pattens-Used#singleton-pattern)
 
 ## Strategy Pattern
+
 The Strategy pattern is a behavioral design pattern for selecting an algorithm's behavior at runtime by defining a family of algorithms and making them interchangeable by encapsulation allowing the algorithm to vary independently from the clients that use them.The pattern is used to load the mark scheme weightings from a `mark_scheme.yaml` file by allowing for multiple ways to load the weightings.
 ### Abstraction
-The `MarkSchemeLoaderStrategy` interface defines a `loadWeightings()` method for loading mark scheme weightings from `mark_scheme.yaml`.Any class which loads weightings must implement this interface.
+
+The `MarkSchemeLoaderStrategy` interface defines a `loadWeightings()` method for loading mark scheme weightings from `mark_scheme.yaml` into a `Map<String,Map<String ,Integer>>`.Any class which loads weightings must implement this interface and conform to the return type specified by the interface.
+
 ```java
 public interface MarkSchemeLoaderStrategy {
     public abstract Map<String, Map<String, Integer>> loadWeightings();
 }
 ```
 ### Realization
-`MarkSchemeLoader` is a realization of the interface and provides the specific logic for loading mark scheme weightings.
+`MarkSchemeLoader` is a realization of the interface and provides the specific logic for loading mark scheme weightings, loading marks into the `Map<String,Map<String,Integer>` variable with use of the `Yaml` utility class. 
 ```java
 public class MarkSchemeLoader implements MarkSchemeLoaderStrategy {
     public Map<String, Map<String, Integer>> loadWeightings() {
@@ -34,14 +37,18 @@ public class MarkSchemeLoader implements MarkSchemeLoaderStrategy {
 ## Command Pattern
 The command pattern is a behavioral design pattern that turns a request into an object containing all request details, allowing for parameterization of the request.The pattern is used for the compilation of java source files.The compiling of each file is a request made.
 ### Abstraction
-The `CompileCommand` interface specifies the compile method which returns if the file was compiled 
+The `CompileCommand` interface specifies the `compile()` method which returns a `boolean` indicating success(true) or failure(false). The specific compilation details are abstracted allowing for different implementations of compiling a java source file.
 ```java
 public interface CompileCommand {
     public abstract boolean compile();
 }
 ```
 ### Realization
-The `JavaCompileCommand` class is a realization of the interface and provides the specific logic for conpiling Java source files in a directory.
+The `JavaCompileCommand` class is a realization of the interface and provides the specific logic for compiling Java source files in a directory. The class first validates if the compiler is available and obtains the system's Java compiler using `ToolProvider.getSystemJavaCompiler()`. The submission directory is scanned for `.java` files, where the class performs essential validation to ensure both the directory exists and contains valid Java source files. If any of these conditions fail, the compilation process is halted early.
+
+Once the source files are identified, all Java files in the directory are wrapped into a collection for batch processing. The class prepares the compilation environment by setting up the classpath to point to the submission directory and bundles all discovered Java files together into the compiler arguments. The actual compilation is executed using the Java compiler's run method, which processes all source files in a single operation. The compilation is considered successful only if the compiler returns an exit code of zero, indicating no errors were encountered during the process.
+
+This implementation demonstrates how the Command Pattern can encapsulate complex compilation logic while maintaining a simple interface. The class handles all the necessary details of file discovery, validation, and compilation while adhering to the single responsibility principle by focusing solely on Java compilation tasks.
 ```java
 public class JavaCompileCommand implements CompileCommand {
 @Override
@@ -75,16 +82,22 @@ public class JavaCompileCommand implements CompileCommand {
 ```
 
 ## Facade Pattern
-The Facade Pattern is a structural design pattern that offers a simplified interface to a complex set of classes, libraries, or frameworks. It acts as a high-level interface that makes the subsystem easier to use by hiding its internal complexities. This pattern promotes loose coupling between the client and the subsystem, improving code readability and maintainability. The pattern is used to provide a simple interface for grading student submissions 
+The Facade Pattern is a structural design pattern that provides a simplified, high-level interface to complex subsystems, enhancing code readability and maintainability. It promotes loose coupling by hiding internal complexities, making subsystems easier to use such as simplifying the grading of student submissions.
 ### Abstraction
-The `Facade` interface specifies the `processSubmissions()` method. Realizations which process submissions must implement this method
+The `Facade` interface specifies the `processSubmissions()` method which accepts a `String` parameter named `zipFilePath`. Realizations which process the submissions must implement this method and provide the submission zip file path.
 ```java
 public interface Facade {
     public void processSubmissions(String zipFilePath);
 }
 ```
 ### Realization
-`GradingFacade` is a realization which provides the simplified interface for the processing of submission. Here, `processSubmissions(String zipFilePath)` processes the submissions in `submissions.zip` 
+
+The `GradingFacade` provides a streamlined interface for processing student submissions. Its `processSubmissions(String zipFilePath)` method handles the entire workflow, starting with `SubmissionExtractor.extractSubmissions(zipFilePath)`, which extracts `submissions.zip` into an output directory. Each student’s submission is organized into separate directories, with paths returned for further processing. 
+
+For each submission, the `studentSubmission` singleton instance is reset, and all tests within the submission's test suite are executed. Based on test results, grade items are generated, student information is gathered, and an `AssignmentDetails` instance is created to hold both student details and their corresponding grades.
+
+Finally, the results are printed to the terminal using the `toString()` method of `AssignmentDetails`, and a PDF report is generated with `result.generate()`, which takes the `AssignmentDetails` instance as a parameter.
+
 ```java
 public class GradingFacade implements Facade {
     private final AbstractGradeFactory gradeFactory = new GradeFactory();
