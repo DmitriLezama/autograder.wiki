@@ -32,14 +32,12 @@ Submissions are expected to contain the `.java` and `.class` files in the root d
 * ChatbotPlatform
 * ChatbotSimulation
 
-If files are missing, the submission is awarded 0 marks for the missing class. For the files which are present, the corresponding test suite is performed on the class and marks are awarded.
+If files are missing or not in the root directory of the submission when extracted, the submission is awarded 0 marks for the missing class. For the files which are present, the corresponding test suite is performed on the class and marks are awarded.
 Submissions are awarded 0 marks if:
 * The submission is not a `.zip` file
 * The submission is empty
 * The submission contains no `.class` and `.java` files
 * All tests in the test suite fail
-
-If the relevant files are in subdirectories, they are considered missing and are awarded 0 marks.
 
 
 ---
