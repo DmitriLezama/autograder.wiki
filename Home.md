@@ -1,5 +1,6 @@
 # Home
-![image](https://github.com/user-attachments/assets/06f1dca4-9642-4914-9b1f-05cf4022beb2)
+
+![887dca3acb07c835c5d68dadc93cbb98b3c4e2ac 1](https://github.com/user-attachments/assets/ea9ba708-8d1e-4086-952e-91887867ef61)
 
 ## Introduction
 The Gophers team:
