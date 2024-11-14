@@ -14,7 +14,6 @@ Users can allocate marks to submissions in `submissions.zip` by running the main
 
 ### Generate Report for Student Submission(s)
 Users can generate feedback reports for individual submissions in pdf format containing their name, student id, marks per class and tables containing the details of mark allocation per test per class.
-
 ---
 ## Adherence to SOLID Principles
 ---
@@ -102,7 +101,7 @@ The `Grade` and `PDF` interfaces do not force unwanted behavior onto their reali
 
 ---
 ### D - Dependency Inversion Principle
-High-level modules should depend on abstractions, not concrete implementations, promoting decoupling and flexibility. `App.java` contains a `GradingFacade` instance but does not depend on it since the static type of the object is `Facade`, meaning that `App` depends on the abstraction.
+High-level modules should depend on abstractions, not concrete implementations, promoting decoupling and flexibility. `App.java` contains a `GradingFacade` instance but does not depend on it since the static type of the object is `Facade`, meaning that `App` depends on the abstraction and is decoupled from the concrete `GradingFacade` class. 
 ```java
 public class App {
     public static void main(String[] args) {
@@ -111,4 +110,3 @@ public class App {
     }
 }
 ```
-
