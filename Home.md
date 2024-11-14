@@ -15,3 +15,6 @@ The Gophers team:
 * [Installation Guide](https://github.com/DmitriLezama/autograder/wiki/Installation-Guide)
 * [Functional and Non Functional Requirements](https://github.com/DmitriLezama/autograder/wiki/Functional-and-Non-Functional-Requirements)
 * [Grading Criteria and Rubric](https://github.com/DmitriLezama/autograder/wiki/Grading-Criteria-and-Rubric)
+* [Phased Development Approach](https://github.com/DmitriLezama/autograder/wiki/Phased-Development-Approach)
+* [System Design](https://github.com/DmitriLezama/autograder/wiki/System-Design)
+* [Workflow for Submission Processing](https://github.com/DmitriLezama/autograder/wiki/Workflow-for-Submission-Processing)
