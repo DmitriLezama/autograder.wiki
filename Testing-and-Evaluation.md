@@ -10,7 +10,7 @@ The marking scheme for the ChatBot class specifies the following:
 | ChatBot()                 | Constructor  | Creates a ChatBot object with the default LLM set to ChatGPT-3.5 represented by the chatBotName, using the ChatBotGenerator class method. | 3     |
 | ChatBot(int LLMCode)      | Constructor  | Overloaded constructor. Creates a ChatBot object with a specific LLM, represented by the chatBotName, using the ChatBotGenerator class method. | 3      |
 
-which can be mapped to the following tests:
+which can be mapped to the following tests in the `ChatBotTest` class:
 ```java
    @Test
     public void testDefaultConstructor_CorrectName() throws Exception {
@@ -71,33 +71,33 @@ The weightings for each of these tests is acquired from a `mark_scheme.yaml` fil
     testOverloadedConstructor_ValidLLMCodes: 1
     testOverloadedConstructor_InvalidLLMCode: 1
 ```
+For each expected class in a submission, there exists classes for testing and grading the class. The `ChatBotTest` class contains all the relevant tests for the `ChatBot` class in a submission. The `ChatBotGrade` class contains the logic for allocating the marks based on the weighting of the tests ran on the `ChatBot` class.
 
+```java
+public class ChatBotGrade extends GradeTemplate {
+	private static final int totalMarks = Constants.CHATBOT_GRADE_TOTAL_MARKS;
 
-## Unit Testing
+	public ChatBotGrade(Result result) {
+		super(result, totalMarks);
+	}
 
-The Autograder employs **JUnit** for unit testing, ensuring that each component functions as intended. The tests cover a wide range of scenarios, including successful operations, handling of erroneous inputs, and boundary conditions.
+	@Override
+	protected void allocateWeightings() {
+		super.testMarks = GradeConfigLoader.getWeightings(Constants.CHATBOT_GRADE);
+	}
 
-### Key Unit Tests
+	protected void allocateFeedback() {
+		super.feedbackMap = new HashMap<String, Integer>(super.testMarks);
+	}
+}
+```
 
-- **CompileCommandUnitTest.java**: Verifies the compilation process with valid and invalid Java files, as well as handling non-existent directories.
-  
-- **GradeUnitTest.java**: Ensures that grade allocations and feedback mechanisms operate correctly.
-  
-- **ChatBotTest.java**: Tests the functionalities of the `ChatBot` class, including response generation and message tracking.
+## System Unit Testing
 
-### Sample Unit Test
+Unit test are also performed on the interfaces used by the system to ensure that system interfaces behave as expected. Tests are written on the interface since the system upholds the Dependency Inversion principle, and many static types are declared as abstractions to reduce coupling of high level modules to concrete implementations.
 
-Here's a unit test for assessing the `CompileCommand` interface:
-
-```java:src/test/java/com/gophers/unit/CompileCommandUnitTest.java
-package com.gophers.unit;
-
-import com.gophers.interfaces.CompileCommand;
-import com.gophers.services.helpers.JavaCompileCommand;
-import org.junit.Test;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
-
+The `CompileCommandUnitTest` class is used to validate that the `CompileCommand` class behaves as expected
+```java
 public class CompileCommandUnitTest {
     @Test
     public void testCompileWithValidJavaFile() {
@@ -122,7 +122,18 @@ public class CompileCommandUnitTest {
         assertFalse("Compilation succeeded", result);
     }
 }
+
 ```
+
+
+### Key Unit Tests
+
+- **CompileCommandUnitTest.java**: Verifies the compilation process with valid and invalid Java files, as well as handling non-existent directories.
+  
+- **GradeUnitTest.java**: Ensures that grade allocations and feedback mechanisms operate correctly.
+  
+- **add more** 
+
 
 ## Performance Testing
 
@@ -140,19 +151,7 @@ To guarantee that the Autograder operates efficiently, especially when handling 
 
 Below is an example of a performance test for the `GradingFacade`'s `processSubmissions` method:
 
-```java:src/test/java/com/gophers/performance/FacadePerformanceTest.java
-package com.gophers.performance;
-
-import static org.junit.Assert.assertTrue;
-import java.io.OutputStream;
-import java.io.PrintStream;
-import org.junit.Test;
-import com.gophers.interfaces.Facade;
-import com.gophers.services.handlers.GradingFacade;
-import com.gophers.utilities.ExecutionTimer;
-import com.gophers.utilities.PerformanceTestResult;
-import com.gophers.utilities.TestConstants;
-
+```java
 public class FacadePerformanceTest {
     private static final PrintStream originalOut = System.out;
 
@@ -176,9 +175,7 @@ public class FacadePerformanceTest {
 
 The `ExecutionTimer` utility facilitates the measurement of method execution times, enabling precise performance evaluations:
 
-```java:src/test/java/com/gophers/utilities/ExecutionTimer.java
-package com.gophers.utilities;
-
+```java
 public class ExecutionTimer {
     public static <T> PerformanceTestResult testExecutionTime(Runnable task, long threshold, String testName) {
         long startTime = System.nanoTime();
@@ -226,6 +223,4 @@ mvn test
 
 For performance tests, ensure that the appropriate thresholds are configured in the `TestConstants` class to accurately reflect the performance requirements.
 
-## Conclusion
-
-The **Testing and Evaluation** framework of the Autograder is meticulously designed to ensure that every submission is evaluated accurately and efficiently. Through robust unit and performance testing, the system guarantees high reliability and swift feedback, fostering an effective learning environment for students.
+[Home](https://github.com/DmitriLezama/autograder/wiki)
