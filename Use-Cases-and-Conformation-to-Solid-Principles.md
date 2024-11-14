@@ -13,7 +13,6 @@ Users can extract the first name, last name and student ID from a submission in 
 Users can allocate marks to submissions in `submissions.zip` by running the main in `App.java` which runs a thorough test suite on the java files in the submission and displays the marks allocated to each submission in the terminal output based on the result of the test suite.
 
 ### Generate Report for Student Submission(s)
-
 Users can generate feedback reports for individual submissions in pdf format containing their name, student id, marks per class and tables containing the details of mark allocation per test per class.
 ---
 ## Handling Different Types of Student Submissions
