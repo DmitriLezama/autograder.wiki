@@ -114,7 +114,7 @@ public interface PDF {
     public abstract void generate(AssignmentDetails assignmentDetails);
 }
 ```
-The `Grade` and `PDF` interfaces do not force unwanted behavior onto their realizations.
+"The Grade and PDF interfaces are designed to be specific to the functionalities they represent, ensuring that implementations only need to deal with the methods relevant to them and avoid unnecessary complexity."
 
 ---
 ### D - Dependency Inversion Principle
