@@ -143,6 +143,6 @@ mvn clean package
 Run the application using the packaged JAR file:
 
 ```bash
-java -jar target/autograder.jar
+java -jar target/autograder-1.0-SNAPSHOT-jar-with-dependencies.jar
 ```
 The application should now be running successfully.
