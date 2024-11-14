@@ -4,9 +4,9 @@
 ## Introduction
 The Gophers team:
 * Dmitri Lezama (Lead / Dev)
-* Felicia Chan (Lead / Dev)
-* Brandon Chandoo (Dev / Docs)
-* Anderson Singh (Dev / Testing) 
+* Felicia Chan (Dev / Testing)
+* Anderson Singh (Dev / Testing)
+* Brandon Chandoo (Dev / Docs) 
 * Keshan Williams (Testing / Docs) 
  
 
