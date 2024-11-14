@@ -14,6 +14,7 @@ Users can allocate marks to submissions in `submissions.zip` by running the main
 
 ### Generate Report for Student Submission(s)
 Users can generate feedback reports for individual submissions in pdf format containing their name, student id, marks per class and tables containing the details of mark allocation per test per class.
+
 ---
 ## Handling Different Types of Student Submissions
 Student submissions are expected to be named in the format 
