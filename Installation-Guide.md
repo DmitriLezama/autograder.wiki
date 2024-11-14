@@ -71,10 +71,8 @@ brew install maven
 Use Homebrew to install the latest version of Java. This will ensure compatibility with the project requirements:
 
 ```bash
-brew install java
+brew install openjdk@20
 ```
-
-If a specific Java version is required, replace `java` with the appropriate version, such as `openjdk@20`.
 
 ### 4. Verify Java Installation
 
