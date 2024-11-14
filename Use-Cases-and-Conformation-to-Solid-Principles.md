@@ -80,6 +80,7 @@ public class App {
 ---
 ### I - Interface Segregation Principle
 Clients should not be forced to implement interfaces they don’t use; instead, use smaller, more specific interfaces. The interfaces in this project do not force implementations of unwanted methods and express clear separation of concerns.
+
 Grade Interface:
 ```java
 public interface Grade {
