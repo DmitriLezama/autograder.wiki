@@ -42,3 +42,47 @@ Check if Java is installed correctly by verifying the version:
 ```bash
 java --version
 ```
+
+---
+
+
+## MacOS
+
+### 1. Install Homebrew
+
+If Homebrew is not already installed, open a terminal and install it by running:
+
+```bash
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+```
+
+Homebrew is a package manager for macOS, which will help us install the required software.
+
+### 2. Install Maven
+
+After installing Homebrew, use it to install Maven, which is essential for managing and building Java projects:
+
+```bash
+brew install maven
+```
+
+### 3. Install Java
+
+Use Homebrew to install the latest version of Java. This will ensure compatibility with the project requirements:
+
+```bash
+brew install java
+```
+
+If a specific Java version is required, replace `java` with the appropriate version, such as `openjdk@20`.
+
+### 4. Verify Java Installation
+
+To confirm Java was installed correctly, check the version:
+
+```bash
+java --version
+```
+
+This should display the installed Java version.
+
