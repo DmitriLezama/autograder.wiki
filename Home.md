@@ -12,4 +12,5 @@ The Gophers team:
 
 ## Contents
 * [Design Patterns Used](https://github.com/DmitriLezama/autograder/wiki/Design-Pattens-Used)
+* [Installation Guide](https://github.com/DmitriLezama/autograder/wiki/Installation-Guide)
 * [Functional and Non Functional Requirements](https://github.com/DmitriLezama/autograder/wiki/Functional-and-Non-Functional-Requirements)
