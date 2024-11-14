@@ -101,7 +101,7 @@ The `Grade` and `PDF` interfaces do not force unwanted behavior onto their reali
 
 ---
 ### D - Dependency Inversion Principle
-High-level modules should depend on abstractions, not concrete implementations, promoting decoupling and flexibility. `App.java` contains a `GradingFacade` instance but does not depend on it since the static type of the object is `Facade`, meaning that `App` depends on the abstraction, not any realization, promoting flexibility.
+High-level modules should depend on abstractions, not concrete implementations, promoting decoupling and flexibility. `App.java` contains a `GradingFacade` instance but does not depend on it since the static type of the object is `Facade`, meaning that `App` depends on the abstraction.
 ```java
 public class App {
     public static void main(String[] args) {
