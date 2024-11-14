@@ -15,6 +15,19 @@ Users can allocate marks to submissions in `submissions.zip` by running the main
 ### Generate Report for Student Submission(s)
 Users can generate feedback reports for individual submissions in pdf format containing their name, student id, marks per class and tables containing the details of mark allocation per test per class.
 ---
+## Handling Different Types of Student Submissions
+Student submissions are expected to be named in the format ```FirstName_LastName_9DigitStudentID_A1.zip```
+For each valid submission, the student's first name, last name, and student ID are extracted directly from the filename.
+
+Submissions that do not follow this exact naming convention will receive a grade of zero and throw an IllegalArgumentException.
+
+Submissions are also expected to contain the `.java` and `.class` files for the following classes: 
+* Chatbot
+* ChatbotGenerator
+* ChatbotPlatform
+* ChatbotSimulation
+
+---
 ## Adherence to SOLID Principles
 ---
 ### S - Single Responsibility Principle (SRP)
