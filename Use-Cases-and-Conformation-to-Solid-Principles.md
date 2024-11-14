@@ -69,7 +69,7 @@ public class GradingFacade implements Facade {
 ---
 ### L - Liskov Substitution Principle
 Subtypes must be replaceable with their base types without affecting the correctness of the program. This principle is upheld in the following example. In `App.java`, the `GradingFacade()` instance is declared with the static type `Facade`. Since `GradingFacade` implements the `Facade` interface and provides the expected behavior (such as the `processSubmissions()` method), it can be used anywhere that a `Facade` is expected.  
-``java
+```java
 public class App {
     public static void main(String[] args) {
         Facade facade = new GradingFacade();
