@@ -16,26 +16,30 @@ Users can allocate marks to submissions in `submissions.zip` by running the main
 Users can generate feedback reports for individual submissions in pdf format containing their name, student id, marks per class and tables containing the details of mark allocation per test per class.
 
 ---
+
 ## Handling Student Submissions
-Student submissions are expected to be named in the format 
+Student submissions must strictly adhere to the naming format 
 ```
 FirstName_LastName_9DigitStudentID_A1.zip
 ```
-For each valid submission, the student's first name, last name, and student ID are extracted directly from the filename.
+For each valid submission, the student's first name, last name, and student ID are extracted directly from the file name.
 
 Submissions that do not follow this exact naming convention will receive a grade of zero and throw an IllegalArgumentException when detected.
 
-Submissions are expected to contain the `.java` and `.class` files for the following classes: 
+Submissions are expected to contain the `.java` and `.class` files in the root directory of the submission for the following classes: 
 * Chatbot
 * ChatbotGenerator
 * ChatbotPlatform
 * ChatbotSimulation
 
-If any of these files are missing, the submission is awarded 0 marks for the missing class. For the files which are present, the corresponding test suite is performed on the class and marks are awarded.
+If files are missing, the submission is awarded 0 marks for the missing class. For the files which are present, the corresponding test suite is performed on the class and marks are awarded.
+Submissions are awarded 0 marks if:
+* The submission is not a `.zip` file
+* The submission is empty
+* The submission contains no `.class` and `.java` files
+* All tests in the test suite fail
 
-If the files are in subdirectories, they are considered missing and are awarded 0 marks.
-If submissions are not `.zip` files they are also awarded 0 marks.
-Empty submissions are awarded 0 marks.
+If the relevant files are in subdirectories, they are considered missing and are awarded 0 marks.
 
 
 ---
