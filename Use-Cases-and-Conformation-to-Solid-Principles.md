@@ -35,7 +35,7 @@ Submissions are also expected to contain the `.java` and `.class` files for the 
 ## Adherence to SOLID Principles
 ---
 ### S - Single Responsibility Principle (SRP)
-A class should have only one reason to change, meaning it should handle only one responsibility, allowing easier maintenance. The `Yaml` class adheres to this by handling the logic of parsing a `.yaml` file and providing no other utility.
+A class should have only one reason to change, meaning it should handle only one responsibility, allowing easier maintenance. The `Yaml` class handles only the responsibility of parsing a `.yaml` file, ensuring that it remains focused on one specific task, which makes it easier to maintain and test
 ```java
 public class Yaml {
     Map<String, Map<String, Integer>> result = new HashMap<>();
