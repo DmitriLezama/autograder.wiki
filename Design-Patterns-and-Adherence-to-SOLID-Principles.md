@@ -258,7 +258,7 @@ it also provides a `resetInstance()` to make sure that when a submission is comp
 
 
 # Adherence to SOLID Principles
-* [S - Single Responsibility Principle](https://github.com/DmitriLezama/autograder/wiki/Design-Patterns-and-Adherence-to-SOLID-Principles)
+* [S - Single Responsibility Principle](https://github.com/DmitriLezama/autograder/wiki/Design-Patterns-and-Adherence-to-SOLID-Principles/#s---single-responsibility-principle-srp)
 * [Command](https://github.com/DmitriLezama/autograder/wiki/Design-Patterns-Used#command-pattern)
 * [Facade](https://github.com/DmitriLezama/autograder/wiki/Design-Pattens-Used#facade-pattern)
 * [Factory](https://github.com/DmitriLezama/autograder/wiki/Design-Pattens-Used#factory-pattern)
