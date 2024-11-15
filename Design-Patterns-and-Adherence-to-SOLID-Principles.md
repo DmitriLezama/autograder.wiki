@@ -260,7 +260,7 @@ it also provides a `resetInstance()` to make sure that when a submission is comp
 # Adherence to SOLID Principles
 * [S - Single Responsibility Principle](https://github.com/DmitriLezama/autograder/wiki/Design-Patterns-and-Adherence-to-SOLID-Principles/#s---single-responsibility-principle-srp)
 * [O - Open/Closed Principle](https://github.com/DmitriLezama/autograder/wiki/Design-Patterns-and-Adherence-to-SOLID-Principles/#o---openclosed-principle)
-* [L - Liskovs Substitution Principle](https://github.com/DmitriLezama/autograder/wiki/Design-Patterns-and-Adherence-to-SOLID-Principles/#l---liskov-substitution-principle)
+* [L - Liskov Substitution Principle](https://github.com/DmitriLezama/autograder/wiki/Design-Patterns-and-Adherence-to-SOLID-Principles/#l---liskov-substitution-principle)
 * [I - Interface Segregation Principle](https://github.com/DmitriLezama/autograder/wiki/Design-Patterns-and-Adherence-to-SOLID-Principles/#i---interface-segregation-principle)
 * [D - Dependency Inversion Principle](https://github.com/DmitriLezama/autograder/wiki/Design-Patterns-and-Adherence-to-SOLID-Principles/#d---dependency-inversion-principle)
 
