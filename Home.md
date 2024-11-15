@@ -20,3 +20,4 @@ The Gophers team:
 * [Phased Development Approach](https://github.com/DmitriLezama/autograder/wiki/Phased-Development-Approach)
 * [System Design](https://github.com/DmitriLezama/autograder/wiki/System-Design)
 * [Workflow for Submission Processing](https://github.com/DmitriLezama/autograder/wiki/Workflow-for-Submission-Processing)
+* [Testing and Evaluation](https://github.com/DmitriLezama/autograder/wiki/Testing-and-Evaluation)
