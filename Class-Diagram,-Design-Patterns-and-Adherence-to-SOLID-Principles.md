@@ -1,3 +1,10 @@
+# Class Diagram
+![image](https://github.com/user-attachments/assets/f8d38567-c804-41d8-9c4d-e00772ee9191)
+---
+---
+
+[Home](https://github.com/DmitriLezama/autograder/wiki)
+
 # Design Patterns
 * [Strategy](https://github.com/DmitriLezama/autograder/wiki/Design-Pattens-Used#strategy-pattern)
 * [Command](https://github.com/DmitriLezama/autograder/wiki/Design-Patterns-Used#command-pattern)
