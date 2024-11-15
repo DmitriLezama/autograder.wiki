@@ -172,8 +172,7 @@ public class FacadePerformanceTest {
 ```
 
 ### Execution Timer Utility
-
-The `ExecutionTimer` utility facilitates the measurement of method execution times, enabling precise performance evaluations:
+`ExecutionTimer` is a microframework designed to measure the execution times of methods or code blocks, enabling precise performance evaluations.`ExecutionTimer` facilitates the measurement of method execution times, enabling precise performance evaluations:
 
 ```java
 public class ExecutionTimer {
