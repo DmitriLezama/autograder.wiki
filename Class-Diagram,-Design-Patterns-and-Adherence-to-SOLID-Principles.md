@@ -3,8 +3,6 @@
 ---
 ---
 
-[Home](https://github.com/DmitriLezama/autograder/wiki)
-
 # Design Patterns
 * [Strategy](https://github.com/DmitriLezama/autograder/wiki/Design-Pattens-Used#strategy-pattern)
 * [Command](https://github.com/DmitriLezama/autograder/wiki/Design-Patterns-Used#command-pattern)
