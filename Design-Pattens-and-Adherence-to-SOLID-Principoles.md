@@ -1,0 +1,95 @@
+## Adherence to SOLID Principles
+---
+### S - Single Responsibility Principle (SRP)
+A class should have only one reason to change, meaning it should handle only one responsibility, allowing easier maintenance. The `Yaml` class handles only the responsibility of parsing a `.yaml` file, ensuring that it remains focused on one specific task, which makes it easier to maintain and test
+```java
+public class Yaml {
+    Map<String, Map<String, Integer>> result = new HashMap<>();
+    Map<String, Integer> currentSection = null;
+
+    public Map<String, Map<String, Integer>> loadAs(InputStream inputStream) throws IOException {
+        String content = new String(inputStream.readAllBytes());
+        for (String line : content.split("\n")) {
+            String trimmed = line.trim();
+            if (trimmed.endsWith(":")) {
+                result.put(trimmed.substring(0, trimmed.length() - 1), currentSection = new HashMap<>());
+            } else if (trimmed.contains(":") && currentSection != null) {
+                String[] parts = trimmed.split(":");
+                currentSection.put(parts[0].trim(), Integer.parseInt(parts[1].trim()));
+            }
+        }
+        return result;
+    }
+}
+```
+---
+### O - Open/Closed Principle
+Classes should be open for extension but closed for modification, enabling new functionality without altering existing code.`GradingFacade` is closed for modification as it contains a `GradeFactory` instance which handles the logic for creating different realizations of `GradeTemplate` while being open for extension.
+```java
+public class GradingFacade implements Facade {
+    private final AbstractGradeFactory gradeFactory = new GradeFactory();
+    private final PDF pdf = new PDFGenerator();
+
+    public void processSubmissions(String zipFilePath) {
+        List<String> studentSubmissions = SubmissionExtractor.extractSubmissions(zipFilePath);
+        for (String studentSubmission : studentSubmissions) {
+            Submission.resetInstance(studentSubmission);
+            AssignmentDetails result = this.processSubmission(studentSubmission);
+            System.out.println(result.toString());
+            pdf.generate(result);
+        }
+    }
+
+    public AssignmentDetails processSubmission(String submissionDirectory) {
+        List<Result> results = new AssignmentTestRunner().runAllTests();
+        AssignmentGrade assignmentGrade = new AssignmentGrade(gradeFactory.createItems(results));
+        StudentDetails student = new StudentDetails(submissionDirectory);
+        return new AssignmentDetails(student, assignmentGrade);
+    }
+}
+```
+---
+### L - Liskov Substitution Principle
+Subtypes must be replaceable with their base types without affecting the correctness of the program. This principle is upheld in the following example. In `App.java`, the `GradingFacade()` instance is declared with the static type `Facade`. Since `GradingFacade` implements the `Facade` interface and provides the expected behavior (such as the `processSubmissions()` method), it can be used anywhere that a `Facade` is expected.  
+```java
+public class App {
+    public static void main(String[] args) {
+        Facade facade = new GradingFacade();
+        facade.processSubmissions(Constants.SUBMISSIONS);
+    }
+```
+
+---
+### I - Interface Segregation Principle
+Clients should not be forced to implement interfaces they don’t use; instead, use smaller, more specific interfaces. The interfaces in this project do not force implementations of unwanted methods and express clear separation of concerns.
+
+Grade Interface:
+```java
+public interface Grade {
+    public abstract int getMarks();
+
+    public abstract int getTotalMarks();
+
+    public abstract Map<String, Integer> getTestFeedback();
+}
+
+```
+PDF Interface:
+```java
+public interface PDF {
+    public abstract void generate(AssignmentDetails assignmentDetails);
+}
+```
+"The Grade and PDF interfaces are designed to be specific to the functionalities they represent, ensuring that implementations only need to deal with the methods relevant to them and avoid unnecessary complexity."
+
+---
+### D - Dependency Inversion Principle
+High-level modules should depend on abstractions, not concrete implementations, promoting decoupling and flexibility. `App.java` contains a `GradingFacade` instance but does not depend on it since the static type of the object is `Facade`, meaning that `App` depends on the abstraction and is decoupled from the concrete `GradingFacade` class. 
+```java
+public class App {
+    public static void main(String[] args) {
+        Facade facade = new GradingFacade();
+        facade.processSubmissions(Constants.SUBMISSIONS);
+    }
+}
+```
