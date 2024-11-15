@@ -259,11 +259,11 @@ it also provides a `resetInstance()` to make sure that when a submission is comp
 
 # Adherence to SOLID Principles
 * [S - Single Responsibility Principle](https://github.com/DmitriLezama/autograder/wiki/Design-Patterns-and-Adherence-to-SOLID-Principles/#s---single-responsibility-principle-srp)
-* [Command](https://github.com/DmitriLezama/autograder/wiki/Design-Patterns-Used#command-pattern)
-* [Facade](https://github.com/DmitriLezama/autograder/wiki/Design-Pattens-Used#facade-pattern)
-* [Factory](https://github.com/DmitriLezama/autograder/wiki/Design-Pattens-Used#factory-pattern)
-* [Template](https://github.com/DmitriLezama/autograder/wiki/Design-Pattens-Used#template-pattern)
-* [Singleton](https://github.com/DmitriLezama/autograder/wiki/Design-Pattens-Used#singleton-pattern)
+* [O - Open/Closed Principle](https://github.com/DmitriLezama/autograder/wiki/Design-Patterns-and-Adherence-to-SOLID-Principles/#o---open/closed-principle)
+* [L - Liskovs Substitution Principle](https://github.com/DmitriLezama/autograder/wiki/Design-Patterns-and-Adherence-to-SOLID-Principles/#l---liskov-substitution-principle)
+* [I - Interface Segregation Principle](https://github.com/DmitriLezama/autograder/wiki/Design-Patterns-and-Adherence-to-SOLID-Principles/#i---interface-segregation-principle)
+* [D - Dependency Inversion Principle](https://github.com/DmitriLezama/autograder/wiki/Design-Patterns-and-Adherence-to-SOLID-Principles/#d---dependency-inversion-principle)
+
 ---
 ## S - Single Responsibility Principle (SRP)
 A class should have only one reason to change, meaning it should handle only one responsibility, allowing easier maintenance. The `Yaml` class handles only the responsibility of parsing a `.yaml` file, ensuring that it remains focused on one specific task, which makes it easier to maintain and test
