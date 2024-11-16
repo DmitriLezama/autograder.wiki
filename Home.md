@@ -17,30 +17,17 @@ The autograder performs the following:
 * Accepts zero or more `.java` files in a student submission
 * Verifies if the required files are present 
 * Enforces the naming convention (FirstName_LastName_9DigitStudentID_A1.zip) onto each submission
-- accepts incomplete submissions and provides 0 marks for any of the expected classes that are missing
+* accepts incomplete submissions and provides 0 marks for any of the expected classes that are missing
 
-Student submissions must strictly adhere to the naming format 
+Student submissions must strictly adhere to the naming format:
 ```
 FirstName_LastName_9DigitStudentID_A1.zip
 ```
-For each valid submission, the student's first name, last name, and student ID are extracted directly from the file name.
-
 Submissions that do not follow this exact naming convention will receive a grade of zero and throw an IllegalArgumentException when detected.
+The student's name and ID are extracted directly from the file name of each valid submission.
 
-Submissions are expected to contain the `.java` and `.class` files in the root directory of the submission for the following classes: 
-* Chatbot
-* ChatbotGenerator
-* ChatbotPlatform
-* ChatbotSimulation
-
-If classes are missing or not in the root directory of the submission when extracted, the submission is awarded 0 marks for that class.
-
-Submissions are awarded 0 marks if:
-* The submission is not a `.zip` file
-* The submission is empty
-* The submission contains no `.class` or `.java` files
-* All tests in the test suite fail
-
+The Submission root directory is expected to contain the `.java` and `.class` files for `ChatBot`,`ChatBotGenerator,`ChatBotPlatform`,`ChatBotSimulation`.Non root directory classes not considered.
+ 
 ### Evaluation Criteria
 * Correctness: Verifies the functionality against predefined testcases, ensuring adherence to assignment specifications
 * Performance: Measures execution of time and resource usage with limits to evaluate efficiency
