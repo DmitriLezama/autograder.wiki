@@ -1,7 +1,7 @@
 ## Class Diagram
 [to be added]
 
-#SOLID Principles
+## SOLID Principles
  
 The **SOLID principles** are design principles that ensures software to be maintainable, scalable, and flexible. The **SOLID principles** consist of five principles which assert various rules.
 
