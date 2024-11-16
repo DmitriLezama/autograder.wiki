@@ -1,4 +1,4 @@
-# Major Requirements
+# Requirements
 
 **1. The system should accept a zipped file containing all student submissions for Object-Oriented Programming I Assignment 1.**
 * Expected structure of `submissions.zip`:
