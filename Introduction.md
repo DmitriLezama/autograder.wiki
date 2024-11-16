@@ -53,6 +53,5 @@ Submissions are awarded 0 marks if:
 * The PDF is generated in the same output directory as the unzipped submission files
 * The PDF report is clear, concise and presents room for improvement on the submission
 
+| [Home](https://github.com/DmitriLezama/autograder/wiki) | [Installation Guide](https://github.com/DmitriLezama/autograder/wiki/Installation-Guide) |
 
-[Home](https://github.com/DmitriLezama/autograder/wiki) 
-[Installation Guide](https://github.com/DmitriLezama/autograder/wiki/Installation-Guide) 
