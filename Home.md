@@ -23,10 +23,7 @@ Student submissions must strictly adhere to the naming format:
 ```
 FirstName_LastName_9DigitStudentID_A1.zip
 ```
-Submissions that do not follow this exact naming convention will receive a grade of zero and throw an IllegalArgumentException when detected.
-The student's name and ID are extracted directly from the file name of each valid submission.
-
-The Submission root directory is expected to contain the `.java` and `.class` files for `ChatBot`,`ChatBotGenerator,`ChatBotPlatform`,`ChatBotSimulation`.Non root directory classes not considered.
+Submissions that do not follow this exact naming convention will receive a grade of zero and throw an IllegalArgumentException when detected. The student's name and ID are extracted directly from the file name of each valid submission and the Submission root directory is expected to contain the `.java` and `.class` files for `ChatBot`,`ChatBotGenerator`,`ChatBotPlatform` and `ChatBotSimulation`. files a non-root directory will not be detected.
  
 ### Evaluation Criteria
 * Correctness: Verifies the functionality against predefined testcases, ensuring adherence to assignment specifications
