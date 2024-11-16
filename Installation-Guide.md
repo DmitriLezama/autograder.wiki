@@ -6,13 +6,14 @@
 ---
 
 ### Linux
+---
 
-**1. Install OpenJDK 20**
+**1. Install OpenJDK 20 and Maven**
 
-Update your package manager and install OpenJDK 20:
+Update your package manager and install OpenJDK 20 along with Maven:
 
 ```bash
-sudo apt-get update && sudo apt-get install -y openjdk-20-jdk
+sudo apt-get update && sudo apt-get install -y openjdk-20-jdk maven
 ```
 
 **2. Install SDKMAN!**
@@ -33,48 +34,34 @@ sdk install java 20-open
 sdk default java 20-open
 ```
 
-**4. Verify Java Installation**
-
-Check the Java version to verify the installation:
+**4. Verify Java and Maven Installation**
+Check the Java and Maven versions to verify the installation:
 
 ```bash
-java --version
+java -version
+mvn -v
 ```
-
-
-**5. Veryifying the Maven Insatllation**
-Ensure maven is installed by running 
-```bash
-mvn --version
-```
-
 ---
 
 ### MacOS
 
 
-**2. Install Maven**
+**1. Install Java 20 and Maven**
 
-Install Maven using Homebrew:
+Install Java 20 and Maven using Homebrew:
 
 ```bash
 brew install maven
-```
-
-**3. Install Java 20**
-
-Install Java 20 with Homebrew:
-
-```bash
 brew install openjdk@20
 ```
 
-**4. Verify Java Installation**
+**2. Verify Java and Maven Installation**
 
-Check the Java version to confirm the installation:
+Check the Java and Maven version to confirm the installation:
 
 ```bash
 java --version
+mvn --version
 ```
 
 ---
@@ -97,12 +84,13 @@ choco install openjdk --version=20
 choco install maven
 ```
 
-**3. Verify Java Installation**
+**3. Verify Java and Maven Installation**
 
-Confirm the installation by checking the Java version:
+Confirm the installation by checking the Java and Maven versions:
 
 ```powershell
 java --version
+mvn --version
 ```
 
 ---
