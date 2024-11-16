@@ -4,11 +4,11 @@ creational patterns which focus on efficient creation and management of objects,
 structural patterns which deal with object organization and composition 
 or behavioral patterns which focus on object interaction and
 communication. This system uses the following patterns:
-* [The Factory Pattern](https://github.com/DmitriLezama/autograder/wiki/Design-Patterns/_edit#factory-pattern)
-* [The Facade Pattern](https://github.com/DmitriLezama/autograder/wiki/Design-Patterns/_edit#facade-pattern)
-* [The Strategy Pattern](https://github.com/DmitriLezama/autograder/wiki/Design-Patterns/_edit#strategy-pattern)
-* [The Command Pattern](https://github.com/DmitriLezama/autograder/wiki/Design-Patterns/_edit#command-pattern)
-* [The Template Pattern](https://github.com/DmitriLezama/autograder/wiki/Design-Patterns/_edit#template-pattern)
+* [Factory Pattern](https://github.com/DmitriLezama/autograder/wiki/Design-Patterns/_edit#factory-pattern)
+* [Facade Pattern](https://github.com/DmitriLezama/autograder/wiki/Design-Patterns/_edit#facade-pattern)
+* [Strategy Pattern](https://github.com/DmitriLezama/autograder/wiki/Design-Patterns/_edit#strategy-pattern)
+* [Command Pattern](https://github.com/DmitriLezama/autograder/wiki/Design-Patterns/_edit#command-pattern)
+* [Template Pattern](https://github.com/DmitriLezama/autograder/wiki/Design-Patterns/_edit#template-pattern)
 
 ## Factory Pattern
 
@@ -191,20 +191,18 @@ public class JavaCompileCommand implements CompileCommand {
 
 ## Template Pattern
 
-The Template Pattern is a behavioral design pattern that defines the program skeleton of an algorithm in an operation, deferring some steps to subclasses. It lets subclasses redefine certain steps of an algorithm without changing its structure. This pattern is particularly useful when multiple classes share a common algorithm structure but differ in specific steps. The template is used in the project to define a template for each type of grade to be made.
+The Template Pattern is a behavioral design pattern that defines the program skeleton of an algorithm in an operation, deferring some steps to subclasses. Letting subclasses redefine steps of an algorithm without changing its structure. In this system the pattern is used define a template for each type of grade for a submission.
 
-`GradeTemplate` is the abstract class specifying the shared details of each specific grade. Each subclass of the template will inherit all its state and methods and will be able to slightly override them.
+`GradeTemplate` acts as the template abstraction, specifying the shared details of each implementation. Each subclass of the template will inherit all its state and methods and will implement the specific details of each step.
 
 ```java
-
 public abstract class GradeTemplate implements Grade {
     protected Map<String, Integer> testMarks;
-    protected Map<String, Boolean> feedbackMap;
+    protected Map<String, Integer> feedbackMap;
     private int totalMarks;
     private int marksEarned;
 
     public GradeTemplate(Result result, int totalMarks) {
-        this.feedbackMap = new HashMap<String, Boolean>();
         this.totalMarks = totalMarks;
         this.allocateWeightings();
         this.allocateFeedback();
@@ -212,4 +210,53 @@ public abstract class GradeTemplate implements Grade {
     }
 
     private void setMarksEarned(Result result) {
-        this.marksEarned = result.wasSuccessful() ? totalMarks :
+        this.marksEarned = this.totalMarks;
+        if (!result.wasSuccessful())
+            adjustMarksForFailures(result.getFailures());
+    }
+
+    private void adjustMarksForFailures(List<Failure> failures) {
+        for (Failure failure : failures) {
+            String methodName = failure.getDescription().getMethodName();
+            this.marksEarned -= testMarks.getOrDefault(methodName, 0);
+            feedbackMap.put(methodName, 0);
+        }
+    }
+
+    public int getMarks() {
+        return this.marksEarned;
+    }
+
+    public int getTotalMarks() {
+        return this.totalMarks;
+    }
+
+    public Map<String, Integer> getTestFeedback() {
+        return feedbackMap;
+    }
+
+    protected abstract void allocateWeightings();
+
+    protected abstract void allocateFeedback();
+}
+```
+Subclasses of `GradeTemplate` implement the abstract methods `allocateWeightings()` and `allocateFeedback()` differently. The `ChatBotGrade` class extends `GradeTemplate` and implements the abstract method as shown
+```java
+public class ChatBotGrade extends GradeTemplate {
+	private static final int totalMarks = Constants.CHATBOT_GRADE_TOTAL_MARKS;
+
+	public ChatBotGrade(Result result) {
+		super(result, totalMarks);
+	}
+
+	@Override
+	protected void allocateWeightings() {
+		super.testMarks = GradeConfigLoader.getWeightings(Constants.CHATBOT_GRADE);
+	}
+
+	protected void allocateFeedback() {
+		super.feedbackMap = new HashMap<String, Integer>(super.testMarks);
+	}
+}
+```
+The `allocateWeightings()` implementation when called uses the static method `getWeightings()` method from the `GradeConfigLoader` class to obtain the map of weighting for each test to be run on the `ChatBot` class by passing the constant string `Constants.CHATBOT_GRADE` as a parameter. This results in the `testMarks` map being populated with entries for each test to be run on the `ChatBot` class and the corresponding weight for each test. The `allocateFeedback()` implementation populates the feedback map by initializing a `HashMap<String, Integer>` and passing the `testMarks` map as a parameter. This use of the pattern allows sub classes to share a similar template method(s), in this case, `setMarksEarned(Result result` and `adjustMarksForFailures(List <Failure> failures>)`.
