@@ -39,7 +39,7 @@ The Submission root directory is expected to contain the `.java` and `.class` fi
 * The PDF is generated in the same output directory as the unzipped submission files
 * The PDF report is clear, concise and presents room for improvement on the submission
 
-| [← Home](https://github.com/DmitriLezama/autograder/wiki) | [Installation Guide→](https://github.com/DmitriLezama/autograder/wiki/Installation-Guide) |
+[Installation Guide→](https://github.com/DmitriLezama/autograder/wiki/Installation-Guide)
 
 
 ## Contents
