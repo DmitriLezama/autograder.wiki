@@ -43,11 +43,11 @@ The Submission root directory is expected to contain the `.java` and `.class` fi
 
 
 ## Contents
-[Installation Guide](https://github.com/DmitriLezama/autograder/wiki/Installation-Guide)
-[Requirements and Use Cases](https://github.com/DmitriLezama/autograder/wiki/Requirements-and-Use-Cases)
-[Design Patterns and Adherence to SOLID Principles](https://github.com/DmitriLezama/autograder/wiki/Class-Diagram,-Design-Patterns-and-Adherence-to-SOLID-Principles)
-[Grading Criteria and Rubric](https://github.com/DmitriLezama/autograder/wiki/Grading-Criteria-and-Rubric)
-[Phased Development Approach](https://github.com/DmitriLezama/autograder/wiki/Phased-Development-Approach)
-[System Design](https://github.com/DmitriLezama/autograder/wiki/System-Design)
-[Workflow for Submission Processing](https://github.com/DmitriLezama/autograder/wiki/Workflow-for-Submission-Processing)
-[Testing and Evaluation](https://github.com/DmitriLezama/autograder/wiki/Testing-and-Evaluation)
+* [Installation Guide](https://github.com/DmitriLezama/autograder/wiki/Installation-Guide)
+* [Requirements and Use Cases](https://github.com/DmitriLezama/autograder/wiki/Requirements-and-Use-Cases)
+* [Design Patterns and Adherence to SOLID Principles](https://github.com/DmitriLezama/autograder/wiki/Class-Diagram,-Design-Patterns-and-Adherence-to-SOLID-Principles)
+* [Grading Criteria and Rubric](https://github.com/DmitriLezama/autograder/wiki/Grading-Criteria-and-Rubric)
+* [Phased Development Approach](https://github.com/DmitriLezama/autograder/wiki/Phased-Development-Approach)
+* [System Design](https://github.com/DmitriLezama/autograder/wiki/System-Design)
+* [Workflow for Submission Processing](https://github.com/DmitriLezama/autograder/wiki/Workflow-for-Submission-Processing)
+* [Testing and Evaluation](https://github.com/DmitriLezama/autograder/wiki/Testing-and-Evaluation)
