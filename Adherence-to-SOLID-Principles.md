@@ -17,8 +17,6 @@ For instance, some classes provide specific services or utilities for clients, w
 
 ### Open/Closed Principle
 
----
-
 The **Open/Closed Principle** asserts that software should be designed to accommodate new functionality without modifying existing code. This minimizes the risk of changes in one part of the system affecting dependent components, ensuring stability and reducing maintenance overhead. The system adheres to this principle by utilizing predefined interfaces that dictate its behavior. For example, the `MarkSchemeLoaderStrategy` interface specifies the logic for loading a mark scheme file. To extend the system’s functionality, developers can implement new versions of these interfaces without altering the core system code. 
 
 For instance, if support for parsing a JSON-based mark scheme needs to be added alongside YAML support, a `JSONMarkSchemeLoader` class can be introduced. This approach ensures that the system remains extensible and stable, allowing new features to be integrated seamlessly while preserving the integrity of the existing codebase.
