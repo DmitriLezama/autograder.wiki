@@ -25,6 +25,9 @@
 
 **5. Generates a PDF for each submission with the marks awarded and a breakdown of test case results including a description and its outcome (pass/fail).**
 
+***
+<br/>
+
 # Use Cases
 
 ## Submission Processing
@@ -49,7 +52,10 @@ The autograder utilises the `GradingFacade` to assess student submissions. The `
 Student submissions have been processed and graded.
 
 **Description:**<br/>
-The autograder generates an individual PDF report for each student submission using the `PDFGenerator` class. The PDF contains the overall score for the submission and a breakdown of scores for each class. Detailed descriptions of all test cases are provided, indicating which tests the submission passed and failed.<br/><br/>
+The autograder generates an individual PDF report for each student submission using the `PDFGenerator` class. The PDF contains the overall score for the submission and a breakdown of scores for each class. It also provides detailed descriptions of all test cases, indicating which tests the submission passed and failed.
+
+***
+<br/>
 
 # Target Students
 * **Primary Users:** Course instructor and markers for Object-Oriented Programming 1.
