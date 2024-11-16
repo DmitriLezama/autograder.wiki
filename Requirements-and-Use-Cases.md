@@ -4,7 +4,7 @@
 * The system must extract individual student submissions from a provided ZIP file directory
 * The system must then organize the extracted files into separate directories for each student
 Compiling Submitted Code
-* The system must compile the student-submitted code for testing, ensuring that java files  and .class files are submitted
+* The system must compile the student-submitted code for testing, ensuring that `.java` files  and `.class` files are submitted
 * The system should then, award marks based on if the code compiles
 
 **Automated Testing**
