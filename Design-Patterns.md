@@ -7,7 +7,7 @@ Three core types of Design Patterns:
 communication. 
 
 This system implements the following patterns:
-* [Factory Pattern](https://github.com/DmitriLezama/autograder/wiki/Design-Patterns/_edit#factory-pattern)
+* [Factory Pattern](https://github.com/DmitriLezama/autograder/wiki/Design-Patterns/#factory-pattern)
 * [Facade Pattern](https://github.com/DmitriLezama/autograder/wiki/Design-Patterns/_edit#facade-pattern)
 * [Strategy Pattern](https://github.com/DmitriLezama/autograder/wiki/Design-Patterns/_edit#strategy-pattern)
 * [Command Pattern](https://github.com/DmitriLezama/autograder/wiki/Design-Patterns/_edit#command-pattern)
