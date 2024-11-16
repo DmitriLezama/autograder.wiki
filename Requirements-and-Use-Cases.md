@@ -42,12 +42,14 @@ The system should have robust error handling and logging mechanisms
 **Usability**
 
 The system should be user friendly to system administrators, lecturers and teaching assistants
-## Maintainability
+
+**Maintainability**
+
 The system should be easy to maintain and update
 
 # Use Cases
 
-**Upload Student Submission(s) **
+**Upload Student Submission(s)**
 
 Users add a student submission to the system by adding it to `submissions.zip`.
 
