@@ -1,9 +1,12 @@
 
-Design patterns are standardized, reusable solutions to common problems encountered in software design. They represent best practices refined over time to address recurring challenges in a flexible, scalable, and efficient way. Design patterns may be categorized as either 
-creational patterns which focus on efficient creation and management of objects,
-structural patterns which deal with object organization and composition 
-or behavioral patterns which focus on object interaction and
-communication. This system uses the following patterns:
+Design patterns are standardized, reusable solutions to common problems encountered in software design. They represent best practices refined over time to address recurring challenges in a flexible, scalable, and efficient way. 
+There are three types of Design Patterns:
+* **Creational Patterns**: patterns which focus on efficient creation and management of objects
+* **Structural Patterns**: patterns which deal with object organization and composition 
+* **Behavioral Patterns**: patterns which focus on object interaction and
+communication. 
+
+This system uses the following patterns:
 * [Factory Pattern](https://github.com/DmitriLezama/autograder/wiki/Design-Patterns/_edit#factory-pattern)
 * [Facade Pattern](https://github.com/DmitriLezama/autograder/wiki/Design-Patterns/_edit#facade-pattern)
 * [Strategy Pattern](https://github.com/DmitriLezama/autograder/wiki/Design-Patterns/_edit#strategy-pattern)
