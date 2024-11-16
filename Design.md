@@ -3,34 +3,34 @@
 
 ## SOLID Principles
  
-The **SOLID principles** are design principles that ensures software to be maintainable, scalable, and flexible. The **SOLID principles** consist of five principles which assert various rules.
+The **SOLID principles** are design guidelines that ensures software is maintainable, scalable, and flexible. It consist of five principles which address different aspects of object-oriented design to improve code quality.
 
 ---
 
 **Single Responsibility Principle:**
 
-The SRP states that classes should only have one reason to change, meaning they only have one responsibility. All classes in this program adhere to SRP by having no more than one responsibility.
+The SRP dictates that classes should only have one reason to change, meaning they only have one responsibility. In this system, each class is designed to handle a specific task, ensuring that it adheres to SRP by maintaining clear and focused responsibilities.
 
 ---
 
 **Open/Closed Principle:**
 
-The OCP states that classes should be open for extension and closed for modification. The system adheres to the OCP by use of interfaces to specify system behavior which can be implemented to extend the system such as implementing a subtype of the `MarkSchemeLoader` interface to parse the submission mark scheme from a `.json` file without the need to modify existing code, thus being to extension and closed for modification.
+The OCP states that classes should be open for extension but closed for modification. The system follows this by utilizing interfaces, enabling the addition of new functionality without altering existing code. For instance, the `MarkSchemeLoaderStrategy` interface enables the mark scheme to be parsed from additional file formats, such as a `.json` file.
 
 ---
 
 **Liskov Substitution Principle:**
 
-The LSP states that if `B` is a subclass of `A`, then `B` substituting for `A` should always maintain program correctness, ensuring that subclasses of a superclass can still act correctly as the superclass. This relationship is present throughout the system in every realization and inheritance and can be seen in the fact that any subclass of `GradeTemplate` can work in the place of a `GradeTemplate` object while ensuring program correctness.
+The LSP asserts that objects of a superclass should be replaceable with objects of its subclasses without affecting the application's functionality. This principle is upheld throughout the system and can be seen with the `GradeTemplate` abstract class. Any subclass of GradeTemplate can seamlessly replace a GradeTemplate object without disrupting the program's behavior, ensuring correctness and maintaining expected functionality.
 
 ---
 
 **Interface Segregation Principle:**
 
-The ISP states that interfaces should not force subtypes to implement unused methods. In this system, no subtype is forced to implement methods that it does not use, meaning that the ISP is upheld.
+The ISP emphasizes that interfaces should not force subtypes to implement methods they do not use. The interfaces within this system are modular, avoiding unnecessary generalizations and ensuring subtypes only implement methods they require.
 
 ---
 
 **Dependency Inversion Principle:**
 
-The DIP states that low level modules should not depend on high level modules but rather they should both depend on abstractions. In the system all modules depend on interfaces which acts as the abstraction between module levels. The DIP additionally states that abstractions should not depend on details but details should depend on abstractions. The system interfaces are written to declare behavior required for the system to function properly, which realizations must implement meaning that DIP is upheld.   
+The DIP states that low level modules should not depend on high level modules but rather they should both depend on abstractions. All implemented modules depend on interfaces which acts as the abstraction between module levels. Additionally, the DIP states that abstractions should not depend on details but details should depend on abstractions. The system interfaces are written to define the necessary behavior and the corresponding realizations must implement them.
