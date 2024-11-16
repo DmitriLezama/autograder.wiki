@@ -191,7 +191,7 @@ public class JavaCompileCommand implements CompileCommand {
 
 ## Template Pattern
 
-The **Template** pattern is a _behavioural_ design pattern that defines the program skeleton of an algorithm in an operation, deferring some steps to subclasses. Letting subclasses redefine steps of an algorithm without changing its structure. In this system the pattern is used define a template for each type of grade for a submission.
+The [**Template** pattern](https://imgur.com/jsN4RNs) is a _behavioural_ design pattern that defines the program skeleton of an algorithm in an operation, deferring some steps to subclasses. Letting subclasses redefine steps of an algorithm without changing its structure. In this system the pattern is used define a template for each type of grade for a submission.
 
 `GradeTemplate` is an abstract class which implements the `Grade` interface, providing a common structure for grading implementations. It defines shared behaviours such as handling test marks, feedback, and total marks. The class implements `setMarksEarned(Result result)` while allowing the subclasses to provide the specific implementation of `allocateWeightings()` and `allocateFeedback()`.
 
