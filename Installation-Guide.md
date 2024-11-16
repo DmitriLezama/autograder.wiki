@@ -5,7 +5,7 @@
 
 ---
 
-### Linux
+## Linux
 **1. Install OpenJDK 20 and Maven**
 
 Update your package manager and install OpenJDK 20 along with Maven:
@@ -41,7 +41,7 @@ mvn -v
 ```
 ---
 
-### MacOS
+## MacOS
 
 
 **1. Install Java 20 and Maven**
@@ -64,7 +64,7 @@ mvn --version
 
 ---
 
-### Windows
+## Windows
 
 **1. Install Chocolatey**
 
