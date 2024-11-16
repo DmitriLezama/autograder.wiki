@@ -33,26 +33,26 @@
 ## Submission Processing
 
 **Pre-condition:**<br/>
-A ZIP file containing student submissions.
+* A ZIP file containing student submissions.
 
 **Description:**<br/>
-The autograder processes submissions using the `GradingFacade`. The `GradingFacade` accepts the provided ZIP file and extracts submissions using the `SubmissionExtractor` class. The `SubmissionExtractor` then organizes the extracted files into individual folders for each submission.<br/><br/>
+* The autograder processes submissions using the `GradingFacade`. The `GradingFacade` accepts the provided ZIP file and extracts submissions using the `SubmissionExtractor` class. The `SubmissionExtractor` then organizes the extracted files into individual folders for each submission.<br/><br/>
 
 ## Submission Grading
 
 **Pre-condition:**<br/>
-Student submissions have been successfully extracted and organized.
+* Student submissions have been successfully extracted and organized.
 
 **Description:**<br/>
-The autograder utilises the `GradingFacade` to assess student submissions. The `GradingFacade` validates the Java files in each student submission against predefined test cases using the `AssignmentTestRunner` class. Grades are subsequently assigned based test case results. A comprehensive score for each class is then calculated and stored in the `AssignmentGrade`.<br/><br/>
+* The autograder utilises the `GradingFacade` to assess student submissions. The `GradingFacade` validates the Java files in each student submission against predefined test cases using the `AssignmentTestRunner` class. Grades are subsequently assigned based test case results. A comprehensive score for each class is then calculated and stored in the `AssignmentGrade`.<br/><br/>
 
 ## Feedback Generation
 
 **Pre-condition:**<br/>
-Student submissions have been processed and graded.
+* Student submissions have been processed and graded.
 
 **Description:**<br/>
-The autograder generates an individual PDF report for each student submission using the `PDFGenerator` class. The PDF contains the overall score for the submission and a breakdown of scores for each class. It also provides detailed descriptions of all test cases, indicating which tests the submission passed and failed.
+* The autograder generates an individual PDF report for each student submission using the `PDFGenerator` class. The PDF contains the overall score for the submission and a breakdown of scores for each class. It also provides detailed descriptions of all test cases, indicating which tests the submission passed and failed.
 
 ***
 <br/>
