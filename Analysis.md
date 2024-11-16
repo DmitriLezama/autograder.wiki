@@ -1,6 +1,6 @@
 # Requirements
 
-**1. Accept a zipped file containing all student submissions for Object-Oriented Programming 1 Assignment 1.**
+**1. Accepts a zipped file containing all student submissions for Object-Oriented Programming 1 Assignment 1.**
 * Expected structure of `submissions.zip`:
 
     ```java
@@ -8,7 +8,7 @@
         Firstname_Lastname_816000000_A1/
         Firstname_Lastname_816000001_A1/
     ```
-**2. Extract and process the Java files in each student’s submission directory.**
+**2. Extracts and processes the Java files in each student’s submission directory.**
 * Expected structure of student submission:
 
     ```java
@@ -19,11 +19,11 @@
         ChatBotSimulation.java
     ```
 
-**3. Evaluate the functionality and correctness of each submission against the assignment specifications.**
+**3. Evaluates the functionality and correctness of each submission against the assignment specifications.**
 
-**4. Calculate an overall score for each submission based on the assignment rubric.**
+**4. Calculates an overall score for each submission based on the assignment rubric.**
 
-**5. Generate a PDF for each submission with the marks awarded and a breakdown of test case results including a description and its outcome (pass/fail).**
+**5. Generates a PDF for each submission with the marks awarded and a breakdown of test case results including a description and its outcome (pass/fail).**
 
 # Use Cases
 
