@@ -19,7 +19,7 @@
         ChatBotSimulation.java
     ```
 
-**3. Evaluate the functionality and correctness of each submission based on assignment specifications.**
+**3. Evaluate the functionality and correctness of each submission against the assignment specifications.**
 
 **4. Calculate an overall score for each submission based on the assignment rubric.**
 
