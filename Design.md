@@ -27,7 +27,7 @@ The LSP asserts that objects of a superclass should be replaceable with objects 
 
 **Interface Segregation Principle:**
 
-The ISP emphasizes that interfaces should not force subtypes to implement methods they do not use. The interfaces within this system are modular and focused, avoiding unnecessary generalizations and ensuring subtypes only implement methods they require. As seen in the `TestRunner` interface, only the necessary method `runAllTests()` is declared, preventing unnecessary methods from being implemented by subclasses.
+The ISP emphasizes that interfaces should not force subtypes to implement methods they do not use. The interfaces within this system are modular and focused, avoiding unnecessary generalizations and ensuring subtypes only implement methods they require. For example, `TestRunner` interface declares only the essential method `runAllTests()`, preventing unnecessary methods from being implemented by subclasses.
 
 ---
 
