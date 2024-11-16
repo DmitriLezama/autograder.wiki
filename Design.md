@@ -7,7 +7,7 @@ The **SOLID principles** are design principles that ensures software to be maint
 
 ---
 
-**Single Responsibility Principle**
+**Single Responsibility Principle:**
 
 The SRP states that classes should only have one reason to change, meaning they only have one responsibility. All classes in this program adhere to SRP by having no more than one responsibility.
 
