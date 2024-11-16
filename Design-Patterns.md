@@ -1,8 +1,8 @@
 ## Strategy Pattern
 
-The Strategy pattern is a behavioral design pattern for selecting an algorithm's behavior at runtime by defining a family of algorithms and making them interchangeable by encapsulation, allowing the algorithm to vary independently from the clients that use them. The pattern is used to load the mark scheme weightings from a `mark_scheme.yaml` file by allowing for multiple ways to load the weightings.
+The **Strategy** pattern is a *behavioral* design pattern that enables the selection of an algorithm's behaviour at runtime by encapsulating a family of interchangeable algorithms. It allows algorithm to vary independently from the clients that use them. This pattern is used to load mark scheme weightings from a file. It offers flexibility by allowing the system to be extended to support reading from different file formats such as `.json`, ensuring adaptability and scalability.
 
-The `MarkSchemeLoaderStrategy` interface defines a `loadWeightings()` method for loading mark scheme weightings from `mark_scheme.yaml` into a `Map<String, Map<String ,Integer>>`. Any class that loads weightings must implement this interface and conform to the return type specified by the interface.
+The `MarkSchemeLoaderStrategy` interface defines the `loadWeightings()` method, specifying the contract for loading mark scheme weightings into a `Map<String, Map<String, Integer>>`. Classes implementing this interface provide specific logic while adhering to this contract.
 
 ```java
 public interface MarkSchemeLoaderStrategy {
@@ -10,7 +10,7 @@ public interface MarkSchemeLoaderStrategy {
 }
 ```
 
-`MarkSchemeLoader` is a realization of the interface and provides the specific logic for loading mark scheme weightings, loading marks into the `Map<String, Map<String, Integer>>` variable using the `Yaml` utility class.
+The `MarkSchemeLoader` implements this interface, using the `Yaml` utility class to load weightings from a `.yaml` file into a `Map<String, Map<String, Integer>>`.
 
 ```java
 public class MarkSchemeLoader implements MarkSchemeLoaderStrategy {
@@ -23,6 +23,23 @@ public class MarkSchemeLoader implements MarkSchemeLoaderStrategy {
         } catch (Exception e) {
             throw new IllegalStateException("Failed to load mark scheme weightings", e);
         }
+    }
+}
+```
+
+The `GradeConfigLoader` class acts as the context, selecting and executing the appropriate `MarkSchemeLoaderStrategy` to load mark scheme weightings.
+
+```java
+public class GradeConfigLoader {
+    private static final Map<String, Map<String, Integer>> weightings;
+    private static final MarkSchemeLoaderStrategy markScheme = new MarkSchemeLoader();
+
+    static {
+        weightings = markScheme.loadWeightings();
+    }
+
+    public static Map<String, Integer> getWeightings(String gradeType) {
+        return weightings.getOrDefault(gradeType, new HashMap<>());
     }
 }
 ```
