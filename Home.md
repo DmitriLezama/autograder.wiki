@@ -8,7 +8,7 @@
 * Brandon Chandoo (Dev / Docs) 
 * Keshan Williams (Testing / Docs) 
 ---
-### Project Scope and Purpose:
+### Project Scope:
 
 **Autograder features:**
 * Accepts a zipped file with zero or more student submissions as zipped files
