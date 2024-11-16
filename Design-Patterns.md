@@ -101,7 +101,7 @@ public class GradingFacade implements Facade {
 
 The **Strategy** pattern is a *behavioral* design pattern that enables the selection of an algorithm's behaviour at runtime by encapsulating interchangeable algorithms. This pattern is used to load mark scheme weightings from a file, offering flexibility and enabling the system to be easily extended to support different file formats such as `.json`, ensuring adaptability and scalability.
 
-The `MarkSchemeLoaderStrategy` interface defines the `loadWeightings()` method, specifying the contract for loading mark scheme weightings into a `Map<String, Map<String, Integer>>`. Classes implementing this interface provide specific logic while adhering to this contract.
+The `MarkSchemeLoaderStrategy` interface defines the `loadWeightings()` method, specifying the contract for loading mark scheme weightings into a `Map<String, Map<String, Integer>>`.
 
 ```java
 public interface MarkSchemeLoaderStrategy {
@@ -145,17 +145,17 @@ public class GradeConfigLoader {
 
 ## Command Pattern
 
-The Command pattern is a behavioral design pattern which encapsulates a request and its details into an object, allowing for the parameterization of the request. In this system, the pattern is used for the compilation of Java source files. The compiling of each file is a request made.
+The Command pattern encapsulates compilation requests as objects, with different commands handling specific file types (e.g., `.java`). This allows for flexible parameterization and execution of compilation operations.
 
-The `CompileCommand` interface specifies the `compile()` method, which returns a `boolean` indicating success(true) or failure(false). This allows for different implementations for compiling different types of files.
+The `CompileCommand` interface specifies the `compile()` method, returning a `boolean` to indicate success or failure and allowing for implementations which compile different file types.
 
 ```java
 public interface CompileCommand {
     public abstract boolean compile();
 }
 ```
-~Broken into two paragraphsand a little shorter~
-The `JavaCompileCommand` class implements `CompileCommand` and specifies the logic for compiling a `.java` file. The class validates the system's Java compilers' availability and obtains it using `ToolProvider.getSystemJavaCompiler()`. The class confirms if the submissions directory exists and is a directory. It then adds the file path of each file ending in `.java` to the `javaFiles` list. The class prepares the compilation environment by setting up the classpath to point to the submission directory and bundles all discovered Java files together into the compiler arguments. The compilation is executed by the `compiler.run()` method, which processes all source files in a single operation and returns zero if this successful. This value is used to return `true` or `false` for the `compile()` method. This implementation demonstrates the encapsulation of complex compilation logic while adhering to the `CompileCommand` interface.
+
+The `JavaCompileCommand` class implements `CompileCommand` to compile `.java` files. It validates the Java compiler and submission directory, collects all `.java` files, and executes compilation with the submission directory in classpath. The `compile()` method returns `true` if the compiler's execution is successful (returns zero), `false` otherwise.
 
 ```java
 public class JavaCompileCommand implements CompileCommand {
