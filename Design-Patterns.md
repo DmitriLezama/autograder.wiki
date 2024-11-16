@@ -1,12 +1,12 @@
 
-Design patterns are standardized, reusable solutions to common problems encountered in software design. They represent best practices refined over time to address recurring challenges in a flexible, scalable, and efficient way. 
-There are three types of Design Patterns:
+Design patterns are standardized, reusable solutions to common problems encountered in software design
+Three core types of Design Patterns:
 * **Creational Patterns**: patterns which focus on efficient creation and management of objects
 * **Structural Patterns**: patterns which deal with object organization and composition 
 * **Behavioral Patterns**: patterns which focus on object interaction and
 communication. 
 
-This system uses the following patterns:
+This system implementsthe following patterns:
 * [Factory Pattern](https://github.com/DmitriLezama/autograder/wiki/Design-Patterns/_edit#factory-pattern)
 * [Facade Pattern](https://github.com/DmitriLezama/autograder/wiki/Design-Patterns/_edit#facade-pattern)
 * [Strategy Pattern](https://github.com/DmitriLezama/autograder/wiki/Design-Patterns/_edit#strategy-pattern)
@@ -14,10 +14,10 @@ This system uses the following patterns:
 * [Template Pattern](https://github.com/DmitriLezama/autograder/wiki/Design-Patterns/_edit#template-pattern)
 
 ## Factory Pattern
-
+~Make this shorter~
 The **Factory** pattern is a *creational* design pattern that provides an interface for creating objects while allowing subclasses to alter the type of objects created. It encapsulates the object creation process, decoupling the system from how objects are created and represented. This pattern is used to dynamically create `Grade` objects, o flexibility in handling different grade types and reducing tight coupling with business logic.
 
-
+~Make  this speak more about retruning a time of T ie grades more than just T dont talk about subclass  implementation~
 In this context, the `Factory<T>` interface specifies the methods `createItems(List<Result> results)` which returns a `List<T>` and `createItem(Result result, int index)` which returns a single `T`. All subclasses must implement these methods, allowing them to define their own behaviour for creating items and item lists.
 
 ```java
@@ -41,7 +41,7 @@ public abstract class AbstractGradeFactory implements Factory<Grade> {
     public abstract Grade createItem(Result result, int index);
 }
 ```
-
+~Speak more about how the switch statement works rather  than screamingabout  concrete~
 `GradeFactory` provides a concrete implementation of `AbstractGradeFactory`, defining the logic for creating `Grade` objects based on the index corresponding to the class being graded for the assignment such as `ProgramGrade`, `ChatBotGeneratorGrade`, and other specific grade types which hold the results of the test cases.
 
 ```java
@@ -70,7 +70,7 @@ public class GradeFactory extends AbstractGradeFactory {
 
 The Facade Pattern is a _structural_ design pattern that provides a simplified, high-level interface to complex subsystems, promoting loose coupling by hiding internal complexities, making subsystems easier to use. In this system, the pattern is used to simplify the interface provided to clients for processing submissions.
 
-
+~No need forspeaking about realization just speak about the contract enforced by the interface~
 The `Facade` interface specifies the `processSubmissions(String zipFilePath)` method for realizations to implement, which accepts a path to a zip file containing submissions.
 
 ```java
@@ -78,7 +78,7 @@ public interface Facade {
     public void processSubmissions(String zipFilePath);
 }
 ```
-
+~No need to go deep into facade   implementation details~
 The `GradingFacade` class implements `Facade`, providing a streamlined interface for processing student submissions. The implementation handles the entire workflow, extracting the zip file at the provided path into an output directory. The Singleton submission instance is reset before each submission is processed. After a submission is graded, an `AssignmentDetails` instance is made to capture the details of the submission and is organized into a separate output directroy. A `PDF` instance used to generate the PDF containing the details from the result of processing and the `toString()` method of each result is also used to display results in the terminal. This method eliminates the need for clients to interact with subsystems required for submission processing, providing a simple interface for clients to use.
 
 ```java
@@ -100,6 +100,8 @@ public class GradingFacade implements Facade {
 
 
 ## Strategy Pattern
+
+~little too long on unimporotant details speak more on flexibility~
 The **Strategy** pattern is a *behavioral* design pattern that enables the selection of an algorithm's behaviour at runtime by encapsulating a family of interchangeable algorithms. It allows algorithm to vary independently from the clients that use them. This pattern is used to load mark scheme weightings from a file. It offers flexibility by allowing the system to be extended to support reading from different file formats such as `.json`, ensuring adaptability and scalability.
 
 The `MarkSchemeLoaderStrategy` interface defines the `loadWeightings()` method, specifying the contract for loading mark scheme weightings into a `Map<String, Map<String, Integer>>`. Classes implementing this interface provide specific logic while adhering to this contract.
@@ -110,7 +112,7 @@ public interface MarkSchemeLoaderStrategy {
 }
 ```
 
-The `MarkSchemeLoader` implements this interface, using the `Yaml` utility class to load weightings from a `.yaml` file into a `Map<String, Map<String, Integer>>`.
+The `MarkSchemeLoader` implements this interface, using a `Yaml` utility class to load weightings from a `.yaml` file into a `Map<String, Map<String, Integer>>`.
 
 ```java
 public class MarkSchemeLoader implements MarkSchemeLoaderStrategy {
@@ -155,7 +157,7 @@ public interface CompileCommand {
     public abstract boolean compile();
 }
 ```
-
+~Broken into two paragraphsand a little shorter~
 The `JavaCompileCommand` class implements `CompileCommand` and specifies the logic for compiling a `.java` file. The class validates the system's Java compilers' availability and obtains it using `ToolProvider.getSystemJavaCompiler()`. The class confirms if the submissions directory exists and is a directory. It then adds the file path of each file ending in `.java` to the `javaFiles` list. The class prepares the compilation environment by setting up the classpath to point to the submission directory and bundles all discovered Java files together into the compiler arguments. The compilation is executed by the `compiler.run()` method, which processes all source files in a single operation and returns zero if this successful. This value is used to return `true` or `false` for the `compile()` method. This implementation demonstrates the encapsulation of complex compilation logic while adhering to the `CompileCommand` interface.
 
 ```java
@@ -196,6 +198,7 @@ public class JavaCompileCommand implements CompileCommand {
 
 The Template Pattern is a behavioral design pattern that defines the program skeleton of an algorithm in an operation, deferring some steps to subclasses. Letting subclasses redefine steps of an algorithm without changing its structure. In this system the pattern is used define a template for each type of grade for a submission.
 
+~Word templateabstraction better~
 `GradeTemplate` acts as the template abstraction, specifying the shared details of each implementation. Each subclass of the template will inherit all its state and methods and will implement the specific details of each step.
 
 ```java
@@ -262,4 +265,5 @@ public class ChatBotGrade extends GradeTemplate {
 	}
 }
 ```
+~Write this in a cleaner way~
 The `allocateWeightings()` implementation when called uses the static method `getWeightings()` method from the `GradeConfigLoader` class to obtain the map of weighting for each test to be run on the `ChatBot` class by passing the constant string `Constants.CHATBOT_GRADE` as a parameter. This results in the `testMarks` map being populated with entries for each test to be run on the `ChatBot` class and the corresponding weight for each test. The `allocateFeedback()` implementation populates the feedback map by initializing a `HashMap<String, Integer>` and passing the `testMarks` map as a parameter. This use of the pattern allows sub classes to share a similar template method(s), in this case, `setMarksEarned(Result result` and `adjustMarksForFailures(List <Failure> failures>)`.
