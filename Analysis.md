@@ -8,7 +8,7 @@
         Firstname_Lastname_816000000_A1/
         Firstname_Lastname_816000001_A1/
     ```
-**2. Extract and process the Java files in each student’s zipped submission.**
+**2. Extract and process the Java files in each student’s submission directory.**
 * Expected structure of student submission:
 
     ```java
