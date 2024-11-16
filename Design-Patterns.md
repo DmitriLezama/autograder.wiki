@@ -1,4 +1,4 @@
-## Design Patterns
+
 Design patterns are standardized, reusable solutions to common problems encountered in software design. They represent best practices refined over time to address recurring challenges in a flexible, scalable, and efficient way. Design patterns may be categorized as either 
 creational patterns which focus on efficient creation and management of objects,
 structural patterns which deal with object organization and composition 
