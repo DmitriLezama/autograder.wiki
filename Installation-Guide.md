@@ -93,7 +93,7 @@ mvn --version
 
 ---
 
-## Cloning and Building the Project (All Platforms)
+## Build & Run(All Platforms)
 
 After installing the required dependencies, follow these steps on **Linux**, **MacOS**, or **Windows**:
 
