@@ -1,4 +1,4 @@
-## Supported Operating Systems
+****Supported Operating Systems****
 * [Linux](https://github.com/DmitriLezama/autograder/wiki/Installation-Guide/#linux)
 * [MacOS](https://github.com/DmitriLezama/autograder/wiki/Installation-Guide/#macos)
 * [Windows](https://github.com/DmitriLezama/autograder/wiki/Installation-Guide/#windows)
