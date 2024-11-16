@@ -43,6 +43,13 @@ Check the Java version to verify the installation:
 java --version
 ```
 
+
+### 5. Veryifying the Maven Insatllation
+Ensure maven is installed by running 
+```bash
+mvn --version
+```
+
 ---
 
 ## MacOS
