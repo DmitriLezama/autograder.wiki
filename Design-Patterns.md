@@ -6,7 +6,7 @@ Three core types of Design Patterns:
 * **Behavioral Patterns**: patterns which focus on object interaction and
 communication. 
 
-This system implements the following patterns:
+This system implementsthe following patterns:
 * [Factory Pattern](https://github.com/DmitriLezama/autograder/wiki/Design-Patterns/_edit#factory-pattern)
 * [Facade Pattern](https://github.com/DmitriLezama/autograder/wiki/Design-Patterns/_edit#facade-pattern)
 * [Strategy Pattern](https://github.com/DmitriLezama/autograder/wiki/Design-Patterns/_edit#strategy-pattern)
@@ -14,11 +14,10 @@ This system implements the following patterns:
 * [Template Pattern](https://github.com/DmitriLezama/autograder/wiki/Design-Patterns/_edit#template-pattern)
 
 ## Factory Pattern
-~Make this shorter~
-The **Factory** pattern is a *creational* design pattern that provides an interface for creating objects while allowing subclasses to alter the type of objects created. It encapsulates the object creation process, decoupling the system from how objects are created and represented. This pattern is used to dynamically create `Grade` objects, o flexibility in handling different grade types and reducing tight coupling with business logic.
 
-~Make  this speak more about retruning a time of T ie grades more than just T dont talk about subclass  implementation~
-In this context, the `Factory<T>` interface specifies the methods `createItems(List<Result> results)` which returns a `List<T>` and `createItem(Result result, int index)` which returns a single `T`. All subclasses must implement these methods, allowing them to define their own behaviour for creating items and item lists.
+The **Factory** pattern is a *creational* design pattern that provides an interface for creating objects while allowing subclasses to alter the type of objects created. This pattern is used to dynamically create `Grade` objects, offering flexibility in handling different grade types and reducing tight coupling with business logic.
+
+In this context, the `Factory<T>` interface specifies the methods `createItems(List<Result> results)` and `createItem(Result result, int index)`, which accept JUnit results and return a list and an individual item of type `T`, respectively.
 
 ```java
 public interface Factory<T> {
@@ -27,7 +26,7 @@ public interface Factory<T> {
 }
 ```
 
-`AbstractGradeFactory` is an abstract class that implements the `Factory<Grade>`. It provides a default implementation for creating a list of `Grade` objects via `createItems`, while leaving the creation of individual `Grade` objects to be defined by subclasses through the abstract `createItem` method.
+`AbstractGradeFactory` is an abstract class that implements the `Factory`. It provides a default implementation for creating a list of `Grade` objects via `createItems`, while leaving `createItem` to be defined by its subclasses.
 
 ```java
 public abstract class AbstractGradeFactory implements Factory<Grade> {
@@ -41,8 +40,8 @@ public abstract class AbstractGradeFactory implements Factory<Grade> {
     public abstract Grade createItem(Result result, int index);
 }
 ```
-~Speak more about how the switch statement works rather  than screamingabout  concrete~
-`GradeFactory` provides a concrete implementation of `AbstractGradeFactory`, defining the logic for creating `Grade` objects based on the index corresponding to the class being graded for the assignment such as `ProgramGrade`, `ChatBotGeneratorGrade`, and other specific grade types which hold the results of the test cases.
+
+`GradeFactory` extends `AbstractGradeFactory`, implementing the logic for creating `Grade` objects based on an index. The `createItem` method utilises a `switch` statement to map each index to a specific grade type, such as `ProgramGrade` or `ChatBotGeneratorGrade`, allowing the factory to dynamically return the appropriate `Grade` object.
 
 ```java
 public class GradeFactory extends AbstractGradeFactory {
@@ -68,17 +67,18 @@ public class GradeFactory extends AbstractGradeFactory {
 
 ## Facade Pattern
 
-The Facade Pattern is a _structural_ design pattern providing a high-level simple interface to complex subsystems and promoting loose coupling by hiding internal complexity, making subsystems easier to use. In this system, the pattern is used to simplify the interface provided to clients for processing submissions.
+The Facade Pattern is a _structural_ design pattern that provides a simplified, high-level interface to complex subsystems, promoting loose coupling by hiding internal complexities, making subsystems easier to use. In this system, the pattern is used to simplify the interface provided to clients for processing submissions.
 
-The `Facade` interface specifies the `processSubmissions(String zipFilePath)` method which accepts a path to a zip file containing submissions.
+~No need forspeaking about realization just speak about the contract enforced by the interface~
+The `Facade` interface specifies the `processSubmissions(String zipFilePath)` method for realizations to implement, which accepts a path to a zip file containing submissions.
 
 ```java
 public interface Facade {
     public void processSubmissions(String zipFilePath);
 }
 ```
-
-The `GradingFacade` class implements `Facade`, providing a streamlined interface for submission processing. The implementation handles the entire workflow by extracting the zip file at the provided path, resetting the Singleton submission instance, grading submissions, report generation, and displaying processing results to a terminal.
+~No need to go deep into facade   implementation details~
+The `GradingFacade` class implements `Facade`, providing a streamlined interface for processing student submissions. The implementation handles the entire workflow, extracting the zip file at the provided path into an output directory. The Singleton submission instance is reset before each submission is processed. After a submission is graded, an `AssignmentDetails` instance is made to capture the details of the submission and is organized into a separate output directroy. A `PDF` instance used to generate the PDF containing the details from the result of processing and the `toString()` method of each result is also used to display results in the terminal. This method eliminates the need for clients to interact with subsystems required for submission processing, providing a simple interface for clients to use.
 
 ```java
 public class GradingFacade implements Facade {
@@ -96,12 +96,9 @@ public class GradingFacade implements Facade {
 }
 ```
 
-
-
 ## Strategy Pattern
 
-~little too long on unimporotant details speak more on flexibility~
-The **Strategy** pattern is a *behavioral* design pattern that enables the selection of an algorithm's behaviour at runtime by encapsulating a family of interchangeable algorithms. It allows algorithm to vary independently from the clients that use them. This pattern is used to load mark scheme weightings from a file. It offers flexibility by allowing the system to be extended to support reading from different file formats such as `.json`, ensuring adaptability and scalability.
+The **Strategy** pattern is a *behavioral* design pattern that enables the selection of an algorithm's behaviour at runtime by encapsulating interchangeable algorithms. This pattern is used to load mark scheme weightings from a file, offering flexibility and enabling the system to be easily extended to support different file formats such as `.json`, ensuring adaptability and scalability.
 
 The `MarkSchemeLoaderStrategy` interface defines the `loadWeightings()` method, specifying the contract for loading mark scheme weightings into a `Map<String, Map<String, Integer>>`. Classes implementing this interface provide specific logic while adhering to this contract.
 
