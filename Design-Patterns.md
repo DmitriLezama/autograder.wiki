@@ -12,10 +12,10 @@ communication. This system uses the following patterns:
 
 ## Factory Pattern
 
-The Factory Pattern is a creational design pattern that provides an interface for creating objects in a superclass but allows subclasses to alter the type of objects that will be created. It encapsulates the object creation process, enabling the system to be independent of how its objects are created, composed, and represented. The pattern is used in this project to create different subclasses of `GradeTemplate`.
+The **Factory** pattern is a *creational* design pattern that provides an interface for creating objects while allowing subclasses to alter the type of objects created. It encapsulates the object creation process, decoupling the system from how objects are created and represented. This pattern is used to dynamically create `Grade` objects, o flexibility in handling different grade types and reducing tight coupling with business logic.
 
 
-The `Factory<T>` interface specifies the `<T>createItems(List<Result> results)` and the `T createItem(Result result, int index)` methods. Any Factory class which creates item lists or an item should implement these methods.
+In this context, the `Factory<T>` interface specifies the methods `createItems(List<Result> results)` which returns a `List<T>` and `createItem(Result result, int index)` which returns a single `T`. All subclasses must implement these methods, allowing them to define their own behaviour for creating items and item lists.
 
 ```java
 public interface Factory<T> {
@@ -24,8 +24,22 @@ public interface Factory<T> {
 }
 ```
 
+`AbstractGradeFactory` is an abstract class that implements the `Factory<Grade>`. It provides a default implementation for creating a list of `Grade` objects via `createItems`, while leaving the creation of individual `Grade` objects to be defined by subclasses through the abstract `createItem` method.
 
-`GradeFactory` is a realization that provides the concrete implementation for creating subclasses of `GradeTemplate`.
+```java
+public abstract class AbstractGradeFactory implements Factory<Grade> {
+    public List<Grade> createItems(List<Result> results) {
+        List<Grade> grades = new ArrayList<>();
+        for (int i = 0; i < results.size(); i++)
+            grades.add(createItem(results.get(i), i));
+        return grades;
+    }
+
+    public abstract Grade createItem(Result result, int index);
+}
+```
+
+`GradeFactory` provides a concrete implementation of `AbstractGradeFactory`, defining the logic for creating `Grade` objects based on the index corresponding to the class being graded for the assignment such as `ProgramGrade`, `ChatBotGeneratorGrade`, and other specific grade types which hold the results of the test cases.
 
 ```java
 public class GradeFactory extends AbstractGradeFactory {
