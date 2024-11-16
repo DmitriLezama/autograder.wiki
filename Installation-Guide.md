@@ -6,8 +6,6 @@
 ---
 
 ### Linux
----
-
 **1. Install OpenJDK 20 and Maven**
 
 Update your package manager and install OpenJDK 20 along with Maven:
