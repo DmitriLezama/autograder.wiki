@@ -6,7 +6,7 @@ Three core types of Design Patterns:
 * **Behavioral Patterns**: patterns which focus on object interaction and
 communication. 
 
-This system implementsthe following patterns:
+This system implements the following patterns:
 * [Factory Pattern](https://github.com/DmitriLezama/autograder/wiki/Design-Patterns/_edit#factory-pattern)
 * [Facade Pattern](https://github.com/DmitriLezama/autograder/wiki/Design-Patterns/_edit#facade-pattern)
 * [Strategy Pattern](https://github.com/DmitriLezama/autograder/wiki/Design-Patterns/_edit#strategy-pattern)
