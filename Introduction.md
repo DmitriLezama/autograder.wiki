@@ -52,3 +52,6 @@ Submissions are awarded 0 marks if:
 * Generates a PDF report with the test case results, marks awarded, and detailed error feedback for each student submission
 * The PDF is generated in the same output directory as the unzipped submission files
 * The PDF report is clear, concise and presents room for improvement on the submission
+
+
+<div style="display: flex; justify-content: space-between; align-items: center; margin: 20px 0;"> <a href="https://github.com/DmitriLezama/autograder/wiki" style=" padding: 10px 20px; background-color: #007BFF; color: white; text-decoration: none; border-radius: 5px; font-weight: bold; box-shadow: 0 2px 4px rgba(0,0,0,0.2); ">Home</a> <a href="https://github.com/DmitriLezama/autograder/wiki/Installation-Guide" style=" padding: 10px 20px; background-color: #28A745; color: white; text-decoration: none; border-radius: 5px; font-weight: bold; box-shadow: 0 2px 4px rgba(0,0,0,0.2); ">Installation Guide</a> </div>
