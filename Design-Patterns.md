@@ -67,7 +67,7 @@ public class GradeFactory extends AbstractGradeFactory {
 
 ## Facade Pattern
 
-The Facade Pattern is a _structural_ design pattern providing a high-level simple interface to complex subsystems and promoting loose coupling by hiding internal complexity, making subsystems easier to use. In this system, the pattern is used to simplify the interface provided to clients for processing submissions.
+The **Facade** pattern is a _structural_ design pattern providing a high-level simple interface to complex subsystems and promoting loose coupling by hiding internal complexity, making subsystems easier to use. In this system, the pattern is used to simplify the interface provided to clients for processing submissions.
 
 
 The `Facade` interface specifies the `processSubmissions(String zipFilePath)` method which accepts a path to a zip file containing submissions.
@@ -145,7 +145,7 @@ public class GradeConfigLoader {
 
 ## Command Pattern
 
-The Command pattern encapsulates compilation requests as objects, with different commands handling specific file types (e.g., `.java`). This allows for flexible parameterization and execution of compilation operations.
+The **Command** pattern is a _behavioural_ design pattern that encapsulates compilation requests as objects, with different commands handling specific file types (e.g., `.java`). This allows for flexible parameterization and execution of compilation operations.
 
 The `CompileCommand` interface specifies the `compile()` method, returning a `boolean` to indicate success or failure and allowing for implementations which compile different file types.
 
