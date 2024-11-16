@@ -39,6 +39,7 @@ The system should be able to handle an increasing number of student submissions 
 The system should be usable across multiple operating systems( Windows, MacOS, Linux, etc...). 
 
 **Reliability**
+
 The system should have robust error handling and logging mechanisms.
 
 **Usability**
