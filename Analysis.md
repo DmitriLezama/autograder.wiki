@@ -1,6 +1,6 @@
 # Requirements
 
-**1. The system should accept a zipped file containing all student submissions for Object-Oriented Programming I Assignment 1.**
+**1. Accept a zipped file containing all student submissions for Object-Oriented Programming 1 Assignment 1.**
 * Expected structure of `submissions.zip`:
 
     ```java
@@ -8,7 +8,7 @@
         Firstname_Lastname_816000000_A1/
         Firstname_Lastname_816000001_A1/
     ```
-**2. The system should extract and process zero or more Java files in each student’s zipped submission.**
+**2. Extract and process zero or more Java files in each student’s zipped submission.**
 * Expected structure of student submission:
 
     ```java
@@ -19,11 +19,11 @@
         ChatBotSimulation.java
     ```
 
-**3. The autograder should evaluate the functionality and correctness of each student's submission based on assignment specifications.**
+**3. Evaluate the functionality and correctness of each submission based on assignment specifications.**
 
-**4. The autograder should calculate an overall score for each student's submission based on the assignment rubric.**
+**4. Calculate an overall score for each submission based on the assignment rubric.**
 
-**5. The autograder should generate a PDF for each student's submission, containing the overall score obtained and detailed feedback on the passed and failed test cases.**
+**5. Generate a PDF for each submission with the marks awarded and a breakdown of test case results including a description and its outcome (pass/fail).**
 
 # Use Cases
 
@@ -52,5 +52,5 @@ Student submissions have been processed and graded.
 The autograder generates an individual PDF report for each student submission using the `PDFGenerator` class. The PDF contains the overall score for the submission and a breakdown of scores for each class. Detailed descriptions of all test cases are provided, indicating which test passed and failed for the submission.<br/><br/>
 
 # Target Students
-* **Primary Users:** Course instructor and markers for Object-Oriented Programming I.
-* **Other Beneficiaries:** Undergraduate students in the Object-Oriented Programming I course, who receive detailed feedback on their assignment submissions.
+* **Primary Users:** Course instructor and markers for Object-Oriented Programming 1.
+* **Other Beneficiaries:** Undergraduate students in the Object-Oriented Programming 1 course, who receive detailed feedback on their assignment submissions.
