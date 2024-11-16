@@ -1,29 +1,29 @@
 # Major Requirements
 
-* The system must accept a zipped file containing all student submissions for Assignment 1 of Object-Oriented Programming I.
+**1. The system should accept a zipped file containing all student submissions for Object-Oriented Programming I Assignment 1.**
 * Expected structure of `submissions.zip`:
 
     ```java
     submissions/
-        John_Smith_816000000_A1/
-        Jane_Doe_816000001_A1/
+        Firstname_Lastname_816000000_A1/
+        Firstname_Lastname_816000001_A1/
     ```
-* The system must extract and process zero or more Java files in each student’s zipped submission.
+**2. The system should extract and process zero or more Java files in each student’s zipped submission.**
 * Expected structure of student submission:
+
     ```java
-    John_Smith_816000000_A1/
+    Firstname_Lastname_816000000_A1/
         ChatBot.java
         ChatBotGenerator.java
         ChatBotPlatform.java
         ChatBotSimulation.java
     ```
 
-* The system must evaluate the functionality and correctness of the Java classes in each student submission based on assignment specifications.
+**3. The system should evaluate the functionality and correctness of each student's submission based on assignment specifications.**
 
-* The system must assign an overall score for each student submission based on the assignment rubric.
+**4. The system should calculate an overall score for each student's submission based on the assignment rubric.**
 
-* The system must generate a PDF for each student submission containing the overall score obtained and detailed feedback on the passed and failed test cases.
-
+**5. The system should generate a PDF for each student's submission, containing the overall score obtained and detailed feedback on the passed and failed test cases.**
 
 # Use Cases
 
@@ -33,7 +33,8 @@
 A ZIP file containing student submissions.
 
 **Description:**
-The autograder processes submissions using the `GradingFacade`. It accepts the provided ZIP file and extracts the submissions using the `SubmissionExtractor`, organizing them into folders for grading.
+The autograder processes submissions using the `GradingFacade`. The `GradingFacade` accepts the provided ZIP file and extracts submissions using the `SubmissionExtractor` class. The `SubmissionExtractor` then organizes the extracted files into individual folders for each submission.
+
 
 ## Submission Grading
 
@@ -41,16 +42,17 @@ The autograder processes submissions using the `GradingFacade`. It accepts the p
 Student submissions have been successfully extracted and organized.
 
 **Description:**
-The autograder uses the `GradingFacade` to manage the grading of student submissions. The `GradingFacade` validates the Java files in each student submission against predefined test cases using the `AssignmentTestRunner` class. Grades are then assignment based on the passed test cases and an overall score is calculated for each class which is store in `AssignmentGrade`.
+The autograder uses the `GradingFacade` to grade student submissions. The `GradingFacade` validates the Java files in each student submission against predefined test cases using the AssignmentTestRunner class. Grades are then assigned based on the passed test cases. An overall score for each class is calculated and stored in the `AssignmentGrade`.
+
 
 ## Feedback Generation
 
 **Pre-condition:**
-Student submission pas been processed and graded.
+Student submissions have been processed and graded.
 
 **Description:**
-The autograder uses the `GradingFacade` to generate an individual PDF report for each student submission using the `PDFGenerator` class. The PDF contains the overall score and breakdown of scores for each class. It also provides detailed description of all test cases, highlighting passed and failed tests.
+The autograder generates an individual PDF report for each student submission using the `PDFGenerator` class. The PDF contains the overall score for the submission and a breakdown of scores for each class. Detailed descriptions of all test cases are provided, indicating which test passed and failed for the submission.
 
 # Target Students
-* The primary users of this system would be the course instructor and markers for Object-Oriented Programming I.
-* Undergraduate students taking the Object-Oriented Programming I course also benefit from this system by gain clear and detailed feedback on assignment submission
+* Primary users: Course instructor and markers for Object-Oriented Programming I.
+* Other Beneficiaries: Undergraduate students in the Object-Oriented Programming I course, who receive detailed feedback on their assignment submissions.
