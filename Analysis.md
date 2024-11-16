@@ -41,7 +41,7 @@ The autograder processes submissions using the `GradingFacade`. The `GradingFaca
 Student submissions have been successfully extracted and organized.
 
 **Description:**<br/>
-The autograder uses the `GradingFacade` to grade student submissions. The `GradingFacade` validates the Java files in each student submission against predefined test cases using the `AssignmentTestRunner` class. Grades are then assigned based on the passed test cases. A comprehensive score for each class is calculated and stored in the `AssignmentGrade`.<br/><br/>
+The autograder utilises the `GradingFacade` to assess student submissions. The `GradingFacade` validates the Java files in each student submission against predefined test cases using the `AssignmentTestRunner` class. Grades are subsequently assigned based test case results. A comprehensive score for each class is then calculated and stored in the `AssignmentGrade`.<br/><br/>
 
 ## Feedback Generation
 
