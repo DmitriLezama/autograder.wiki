@@ -51,10 +51,10 @@ public class GradeFactory extends AbstractGradeFactory {
 
 ## Facade Pattern
 
-The Facade Pattern is a structural design pattern that provides a simplified, high-level interface to complex subsystems, enhancing code readability and maintainability. It promotes loose coupling by hiding internal complexities, making subsystems easier to use such as simplifying the grading of student submissions.
+The Facade Pattern is a _structural_ design pattern that provides a simplified, high-level interface to complex subsystems, promoting loose coupling by hiding internal complexities, making subsystems easier to use. In this system, the pattern is used to simplify the interface provided to clients for processing submissions.
 
 
-The `Facade` interface specifies the `processSubmissions()` method which accepts a `String` parameter named `zipFilePath`. Realizations which process the submissions must implement this method and provide the submission zip file path.
+The `Facade` interface specifies the `processSubmissions(String zipFilePath)` method for realizations to implement, which accepts a path to a zip file containing submissions.
 
 ```java
 public interface Facade {
@@ -62,12 +62,7 @@ public interface Facade {
 }
 ```
 
-
-The `GradingFacade` provides a streamlined interface for processing student submissions. Its `processSubmissions(String zipFilePath)` method handles the entire workflow, starting with `SubmissionExtractor.extractSubmissions(zipFilePath)`, which extracts `submissions.zip` into an output directory. Each student’s submission is organized into separate directories, with paths returned for further processing.
-
-For each submission, the `studentSubmission` singleton instance is reset, and all tests within the submission's test suite are executed. Based on test results, grade items are generated, student information is gathered, and an `AssignmentDetails` instance is created to hold both student details and their corresponding grades.
-
-Finally, the results are printed to the terminal using the `toString()` method of `AssignmentDetails`, and a PDF report is generated with `result.generate()`, which takes the `AssignmentDetails` instance as a parameter.
+The `GradingFacade` class implements `Facade`, providing a streamlined interface for processing student submissions. The implementation handles the entire workflow, extracting the zip file at the provided path into an output directory. The Singleton submission instance is reset before each submission is processed to create an `AssignmentDetails` instance and organized into separate output directories. A `PDF` instance is generated from the result of processing and the `toString()` method of each result is also used to display results in the terminal.
 
 ```java
 public class GradingFacade implements Facade {
