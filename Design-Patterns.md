@@ -193,10 +193,9 @@ public class JavaCompileCommand implements CompileCommand {
 
 ## Template Pattern
 
-The Template Pattern is a behavioral design pattern that defines the program skeleton of an algorithm in an operation, deferring some steps to subclasses. Letting subclasses redefine steps of an algorithm without changing its structure. In this system the pattern is used define a template for each type of grade for a submission.
+The **Template** pattern is a _behavioural_ design pattern that defines the program skeleton of an algorithm in an operation, deferring some steps to subclasses. Letting subclasses redefine steps of an algorithm without changing its structure. In this system the pattern is used define a template for each type of grade for a submission.
 
-~Word templateabstraction better~
-`GradeTemplate` acts as the template abstraction, specifying the shared details of each implementation. Each subclass of the template will inherit all its state and methods and will implement the specific details of each step.
+`GradeTemplate` is an abstract class which implements the `Grade` interface, providing a common structure for grading implementations. It defines shared behaviours such as handling test marks, feedback, and total marks. The class implements `setMarksEarned(Result result)` while leaving specifics of `allocateWeightings` and `allocateFeedback` to be implemented by its subclasses. 
 
 ```java
 public abstract class GradeTemplate implements Grade {
@@ -243,7 +242,9 @@ public abstract class GradeTemplate implements Grade {
     protected abstract void allocateFeedback();
 }
 ```
-Subclasses of `GradeTemplate` implement the abstract methods `allocateWeightings()` and `allocateFeedback()` differently. The `ChatBotGrade` class extends `GradeTemplate` and implements the abstract method as shown
+
+Subclasses of `GradeTemplate` implement the abstract methods `allocateWeightings()` and `allocateFeedback()` differently. The `ChatBotGrade` class extends `GradeTemplate` and implements the abstract method as shown.
+
 ```java
 public class ChatBotGrade extends GradeTemplate {
 	private static final int totalMarks = Constants.CHATBOT_GRADE_TOTAL_MARKS;
@@ -262,5 +263,4 @@ public class ChatBotGrade extends GradeTemplate {
 	}
 }
 ```
-~Write this in a cleaner way~
-The `allocateWeightings()` implementation when called uses the static method `getWeightings()` method from the `GradeConfigLoader` class to obtain the map of weighting for each test to be run on the `ChatBot` class by passing the constant string `Constants.CHATBOT_GRADE` as a parameter. This results in the `testMarks` map being populated with entries for each test to be run on the `ChatBot` class and the corresponding weight for each test. The `allocateFeedback()` implementation populates the feedback map by initializing a `HashMap<String, Integer>` and passing the `testMarks` map as a parameter. This use of the pattern allows sub classes to share a similar template method(s), in this case, `setMarksEarned(Result result` and `adjustMarksForFailures(List <Failure> failures>)`.
+The `allocateWeightings()` uses the static method `getWeightings()` method from the `GradeConfigLoader` to retrieve a map of weightings for each test for the `ChatBot`, using the constant `Constants.CHATBOT_GRADE` as a parameter. This populates the `testMarks` map with the appropriate weightings for each test. The `allocateFeedback()` method populates the `feedbackMap` with the `testMarks` map. Following this pattern allows subclasses to share common methods such as `setMarksEarned(Result result)` and `adjustMarksForFailures(List <Failure> failures>)`, ensuring consistency in grading behaviour.
