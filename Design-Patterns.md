@@ -1,5 +1,93 @@
-## Strategy Pattern
+## Design Patterns
+Design patterns are standardized, reusable solutions to common problems encountered in software design. They represent best practices refined over time to address recurring challenges in a flexible, scalable, and efficient way. Design patterns may be categorized as either 
+creational patterns which focus on efficient creation and management of objects,
+structural patterns which deal with object organization and composition 
+or behavioral patterns which focus on object interaction and
+communication. This system uses the following patterns:
+* [The Factory Pattern](https://github.com/DmitriLezama/autograder/wiki/Design-Patterns/_edit#factory-pattern)
+* [The Facade Pattern](https://github.com/DmitriLezama/autograder/wiki/Design-Patterns/_edit#facade-pattern)
+* [The Strategy Pattern](https://github.com/DmitriLezama/autograder/wiki/Design-Patterns/_edit#strategy-pattern)
+* [The Command Pattern](https://github.com/DmitriLezama/autograder/wiki/Design-Patterns/_edit#command-pattern)
+* [The Template Pattern](https://github.com/DmitriLezama/autograder/wiki/Design-Patterns/_edit#template-pattern)
 
+## Factory Pattern
+
+The Factory Pattern is a creational design pattern that provides an interface for creating objects in a superclass but allows subclasses to alter the type of objects that will be created. It encapsulates the object creation process, enabling the system to be independent of how its objects are created, composed, and represented. The pattern is used in this project to create different subclasses of `GradeTemplate`.
+
+
+The `Factory<T>` interface specifies the `<T>createItems(List<Result> results)` and the `T createItem(Result result, int index)` methods. Any Factory class which creates item lists or an item should implement these methods.
+
+```java
+public interface Factory<T> {
+    public abstract List<T> createItems(List<Result> results);
+    public abstract T createItem(Result result, int index);
+}
+```
+
+
+`GradeFactory` is a realization that provides the concrete implementation for creating subclasses of `GradeTemplate`.
+
+```java
+public class GradeFactory extends AbstractGradeFactory {
+    @Override
+    public Grade createItem(Result result, int index) {
+        switch (index) {
+            case Constants.PROGRAM_GRADE_INDEX:
+                return new ProgramGrade(result);
+            case Constants.CHATBOT_GENERATOR_GRADE_INDEX:
+                return new ChatBotGeneratorGrade(result);
+            case Constants.CHATBOT_GRADE_INDEX:
+                return new ChatBotGrade(result);
+            case Constants.CHATBOT_PLATFORM_GRADE_INDEX:
+                return new ChatBotPlatformGrade(result);
+            case Constants.CHATBOT_SIMULATION_GRADE_INDEX:
+                return new ChatBotSimulationGrade(result);
+            default:
+                throw new IllegalArgumentException("Unexpected index: " + index);
+        }
+    }
+}
+```
+
+## Facade Pattern
+
+The Facade Pattern is a structural design pattern that provides a simplified, high-level interface to complex subsystems, enhancing code readability and maintainability. It promotes loose coupling by hiding internal complexities, making subsystems easier to use such as simplifying the grading of student submissions.
+
+
+The `Facade` interface specifies the `processSubmissions()` method which accepts a `String` parameter named `zipFilePath`. Realizations which process the submissions must implement this method and provide the submission zip file path.
+
+```java
+public interface Facade {
+    public void processSubmissions(String zipFilePath);
+}
+```
+
+
+The `GradingFacade` provides a streamlined interface for processing student submissions. Its `processSubmissions(String zipFilePath)` method handles the entire workflow, starting with `SubmissionExtractor.extractSubmissions(zipFilePath)`, which extracts `submissions.zip` into an output directory. Each student’s submission is organized into separate directories, with paths returned for further processing.
+
+For each submission, the `studentSubmission` singleton instance is reset, and all tests within the submission's test suite are executed. Based on test results, grade items are generated, student information is gathered, and an `AssignmentDetails` instance is created to hold both student details and their corresponding grades.
+
+Finally, the results are printed to the terminal using the `toString()` method of `AssignmentDetails`, and a PDF report is generated with `result.generate()`, which takes the `AssignmentDetails` instance as a parameter.
+
+```java
+public class GradingFacade implements Facade {
+    private final AbstractGradeFactory gradeFactory = new GradeFactory();
+    private final PDF pdf = new PDFGenerator();
+    public void processSubmissions(String zipFilePath) {
+        List<String> studentSubmissions = SubmissionExtractor.extractSubmissions(zipFilePath);
+        for (String studentSubmission : studentSubmissions) {
+            Submission.resetInstance(studentSubmission);
+            AssignmentDetails result = this.processSubmission(studentSubmission);
+            System.out.println(result.toString());
+            pdf.generate(result);
+        }
+    }
+}
+```
+
+
+
+## Strategy Pattern
 The **Strategy** pattern is a *behavioral* design pattern that enables the selection of an algorithm's behaviour at runtime by encapsulating a family of interchangeable algorithms. It allows algorithm to vary independently from the clients that use them. This pattern is used to load mark scheme weightings from a file. It offers flexibility by allowing the system to be extended to support reading from different file formats such as `.json`, ensuring adaptability and scalability.
 
 The `MarkSchemeLoaderStrategy` interface defines the `loadWeightings()` method, specifying the contract for loading mark scheme weightings into a `Map<String, Map<String, Integer>>`. Classes implementing this interface provide specific logic while adhering to this contract.
@@ -91,80 +179,6 @@ public class JavaCompileCommand implements CompileCommand {
 }
 ```
 
-## Facade Pattern
-
-The Facade Pattern is a structural design pattern that provides a simplified, high-level interface to complex subsystems, enhancing code readability and maintainability. It promotes loose coupling by hiding internal complexities, making subsystems easier to use such as simplifying the grading of student submissions.
-
-
-The `Facade` interface specifies the `processSubmissions()` method which accepts a `String` parameter named `zipFilePath`. Realizations which process the submissions must implement this method and provide the submission zip file path.
-
-```java
-public interface Facade {
-    public void processSubmissions(String zipFilePath);
-}
-```
-
-
-The `GradingFacade` provides a streamlined interface for processing student submissions. Its `processSubmissions(String zipFilePath)` method handles the entire workflow, starting with `SubmissionExtractor.extractSubmissions(zipFilePath)`, which extracts `submissions.zip` into an output directory. Each student’s submission is organized into separate directories, with paths returned for further processing.
-
-For each submission, the `studentSubmission` singleton instance is reset, and all tests within the submission's test suite are executed. Based on test results, grade items are generated, student information is gathered, and an `AssignmentDetails` instance is created to hold both student details and their corresponding grades.
-
-Finally, the results are printed to the terminal using the `toString()` method of `AssignmentDetails`, and a PDF report is generated with `result.generate()`, which takes the `AssignmentDetails` instance as a parameter.
-
-```java
-public class GradingFacade implements Facade {
-    private final AbstractGradeFactory gradeFactory = new GradeFactory();
-    private final PDF pdf = new PDFGenerator();
-    public void processSubmissions(String zipFilePath) {
-        List<String> studentSubmissions = SubmissionExtractor.extractSubmissions(zipFilePath);
-        for (String studentSubmission : studentSubmissions) {
-            Submission.resetInstance(studentSubmission);
-            AssignmentDetails result = this.processSubmission(studentSubmission);
-            System.out.println(result.toString());
-            pdf.generate(result);
-        }
-    }
-}
-```
-
-## Factory Pattern
-
-The Factory Pattern is a creational design pattern that provides an interface for creating objects in a superclass but allows subclasses to alter the type of objects that will be created. It encapsulates the object creation process, enabling the system to be independent of how its objects are created, composed, and represented. The pattern is used in this project to create different subclasses of `GradeTemplate`.
-
-
-The `Factory<T>` interface specifies the `<T>createItems(List<Result> results)` and the `T createItem(Result result, int index)` methods. Any Factory class which creates item lists or an item should implement these methods.
-
-```java
-public interface Factory<T> {
-    public abstract List<T> createItems(List<Result> results);
-    public abstract T createItem(Result result, int index);
-}
-```
-
-
-`GradeFactory` is a realization that provides the concrete implementation for creating subclasses of `GradeTemplate`.
-
-```java
-public class GradeFactory extends AbstractGradeFactory {
-    @Override
-    public Grade createItem(Result result, int index) {
-        switch (index) {
-            case Constants.PROGRAM_GRADE_INDEX:
-                return new ProgramGrade(result);
-            case Constants.CHATBOT_GENERATOR_GRADE_INDEX:
-                return new ChatBotGeneratorGrade(result);
-            case Constants.CHATBOT_GRADE_INDEX:
-                return new ChatBotGrade(result);
-            case Constants.CHATBOT_PLATFORM_GRADE_INDEX:
-                return new ChatBotPlatformGrade(result);
-            case Constants.CHATBOT_SIMULATION_GRADE_INDEX:
-                return new ChatBotSimulationGrade(result);
-            default:
-                throw new IllegalArgumentException("Unexpected index: " + index);
-        }
-    }
-}
-```
 
 ## Template Pattern
 
