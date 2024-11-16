@@ -8,7 +8,7 @@
         Firstname_Lastname_816000000_A1/
         Firstname_Lastname_816000001_A1/
     ```
-**2. Extract and process zero or more Java files in each student’s zipped submission.**
+**2. Extract and process the Java files in each student’s zipped submission.**
 * Expected structure of student submission:
 
     ```java
@@ -41,7 +41,7 @@ The autograder processes submissions using the `GradingFacade`. The `GradingFaca
 Student submissions have been successfully extracted and organized.
 
 **Description:**<br/>
-The autograder uses the `GradingFacade` to grade student submissions. The `GradingFacade` validates the Java files in each student submission against predefined test cases using the `AssignmentTestRunner` class. Grades are then assigned based on the passed test cases. An overall score for each class is calculated and stored in the `AssignmentGrade`.<br/><br/>
+The autograder uses the `GradingFacade` to grade student submissions. The `GradingFacade` validates the Java files in each student submission against predefined test cases using the `AssignmentTestRunner` class. Grades are then assigned based on the passed test cases. A comprehensive score for each class is calculated and stored in the `AssignmentGrade`.<br/><br/>
 
 ## Feedback Generation
 
@@ -49,7 +49,7 @@ The autograder uses the `GradingFacade` to grade student submissions. The `Gradi
 Student submissions have been processed and graded.
 
 **Description:**<br/>
-The autograder generates an individual PDF report for each student submission using the `PDFGenerator` class. The PDF contains the overall score for the submission and a breakdown of scores for each class. Detailed descriptions of all test cases are provided, indicating which test passed and failed for the submission.<br/><br/>
+The autograder generates an individual PDF report for each student submission using the `PDFGenerator` class. The PDF contains the overall score for the submission and a breakdown of scores for each class. Detailed descriptions of all test cases are provided, indicating which tests the submission passed and failed.<br/><br/>
 
 # Target Students
 * **Primary Users:** Course instructor and markers for Object-Oriented Programming 1.
