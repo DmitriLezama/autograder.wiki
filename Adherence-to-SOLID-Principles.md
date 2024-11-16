@@ -1,7 +1,7 @@
 ## Class Diagram
 [to be implemented]
 
-## Solid Principles 
+## SOLID Principles 
 The SOLID principles are a set of five design principles that help software developers create maintainable, scalable, and flexible systems. These principles are widely regarded as best practices for object-oriented design. The acronym SOLID stands for:
 
 **Single Responsibility Principle:**
