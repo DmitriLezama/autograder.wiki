@@ -24,7 +24,7 @@ In the current grading system, feedback is simplified to **"Pass"** or **"Fail"*
 
 The **ChatBotGeneratorTest** class evaluates the functionality of the `generateChatBotLLM` method using a series of targeted test cases. Marks are allocated based on whether the method passes specific requirements, with feedback noted as "Pass" or "Fail."
 
-### Test Breakdown
+**Test Breakdown**
 
 1. **Static Method Check (1 Mark)**  
    This test ensures that `generateChatBotLLM` is declared as a static method.  
@@ -46,7 +46,9 @@ The **ChatBotGeneratorTest** class evaluates the functionality of the `generateC
     - `testGenerateChatBotLLM_ReturnsSolarForCode5()`  
       **Mark Allocation**: 1 mark for each passing test.
 
-### Mark Allocation Table
+---
+
+## Mark Allocation Table
 
 | Test Case                                                | Marks | Feedback  |
 | -------------------------------------------------------- | ----- | --------- |
