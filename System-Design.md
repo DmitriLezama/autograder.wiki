@@ -11,3 +11,13 @@ The system is built using a [layered architecture](https://miro.medium.com/v2/re
 ## Submission Grading
 
 ## Development Cycle
+
+This software system was developed using an iterative approach, organized into distinct phases: Development, Testing, and Refactoring.
+
+The **Development** phase focuses on introducing new functionality through extensions.  
+The **Testing** phase ensures the correctness and performance of pre-existing functionality.  
+The **Refactoring** phase aims to improve the modularity and extensibility of the codebase.
+
+Development and testing phases can occur in parallel, as long as interfaces are agreed upon and adhered to. Refactoring is typically done concurrently or one at a time, with careful attention to the main branch.
+
+For more details on this workflow, refer to our [internal docs](https://docs.google.com/document/d/1U_f2KmwbQ1FwOutIOmsL3G9XE6dF1APOnVC6Vo66Txo/edit?usp=sharing).
