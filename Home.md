@@ -1,4 +1,3 @@
-# Introduction
 ![WhatsApp Image 2024-11-14 at 00 17 29_fe0fb949](https://github.com/user-attachments/assets/f464ee08-5096-42af-bddc-d53f85d4f9d1)
 
 ### The Gophers team:
