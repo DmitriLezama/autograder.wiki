@@ -1,11 +1,8 @@
+## Getting Started
+
+## Test Suite
+
 ## Unit Tests
-
-- **CompileCommandUnitTest.java**: Verifies the compilation process with valid and invalid Java files, as well as handling non-existent directories.
-  
-- **GradeUnitTest.java**: Ensures that grade allocations and feedback mechanisms operate correctly.
-  
-- **add more** 
-
 
 ## Performance Testing
 
@@ -13,11 +10,9 @@ To guarantee that the Autograder operates efficiently, especially when handling 
 
 ### Performance Test Components
 
-- **GradeFactoryPerformanceTest.java**: Assesses the time taken to instantiate grade objects from test results.
-  
-- **FacadePerformanceTest.java**: Evaluates the performance of the `GradingFacade` when processing a large number of submissions.
-  
-- **PDFPerformanceTest.java**: Measures the efficiency of PDF report generation.
+-   **GradeFactoryPerformanceTest.java**: Assesses the time taken to instantiate grade objects from test results.
+-   **FacadePerformanceTest.java**: Evaluates the performance of the `GradingFacade` when processing a large number of submissions.
+-   **PDFPerformanceTest.java**: Measures the efficiency of PDF report generation.
 
 ### Example Performance Test
 
@@ -44,6 +39,7 @@ public class FacadePerformanceTest {
 ```
 
 ### Execution Timer Utility
+
 `ExecutionTimer` is a microframework designed to measure the execution times of methods or code blocks, enabling precise performance evaluations.`ExecutionTimer` facilitates the measurement of method execution times, enabling precise performance evaluations:
 
 ```java
@@ -66,11 +62,9 @@ To maintain high code quality and ensure that all tests are executed consistentl
 
 ### CI Pipeline Features
 
-- **Automated Testing**: Every push to the repository triggers the execution of the full test suite.
-  
-- **Build Verification**: Ensures that all tests pass before changes are merged, maintaining the integrity of the codebase.
-  
-- **Performance Monitoring**: Detects any deviations in performance metrics, enabling prompt optimizations.
+-   **Automated Testing**: Every push to the repository triggers the execution of the full test suite.
+-   **Build Verification**: Ensures that all tests pass before changes are merged, maintaining the integrity of the codebase.
+-   **Performance Monitoring**: Detects any deviations in performance metrics, enabling prompt optimizations.
 
 ## Test Coverage
 
@@ -78,11 +72,9 @@ Comprehensive test coverage is achieved through the combination of unit and perf
 
 ### Tools and Frameworks
 
-- **JUnit**: Utilized for writing and executing unit tests.
-  
-- **Maven**: Manages project dependencies and builds, facilitating the execution of tests.
-  
-- **Custom Utilities**: Classes like `ExecutionTimer` and `PerformanceTestResult` support detailed performance evaluations.
+-   **JUnit**: Utilized for writing and executing unit tests.
+-   **Maven**: Manages project dependencies and builds, facilitating the execution of tests.
+-   **Custom Utilities**: Classes like `ExecutionTimer` and `PerformanceTestResult` support detailed performance evaluations.
 
 ## Running the Tests
 
