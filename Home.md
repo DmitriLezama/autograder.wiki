@@ -35,14 +35,3 @@ Submissions must follow the exact naming convention, or they will receive a grad
 * Generates a PDF report with the test case results, marks awarded, and detailed error feedback for each student submission
 * The PDF is generated in the same output directory as the unzipped submission files
 * The PDF report is clear, concise and presents room for improvement on the submission
----
-
-## Contents
-* [Installation Guide](https://github.com/DmitriLezama/autograder/wiki/Installation-Guide)
-* [Requirements and Use Cases](https://github.com/DmitriLezama/autograder/wiki/Requirements-and-Use-Cases)
-* [Design Patterns and Adherence to SOLID Principles](https://github.com/DmitriLezama/autograder/wiki/Class-Diagram,-Design-Patterns-and-Adherence-to-SOLID-Principles)
-* [Grading Criteria and Rubric](https://github.com/DmitriLezama/autograder/wiki/Grading-Criteria-and-Rubric)
-* [Phased Development Approach](https://github.com/DmitriLezama/autograder/wiki/Phased-Development-Approach)
-* [System Design](https://github.com/DmitriLezama/autograder/wiki/System-Design)
-* [Workflow for Submission Processing](https://github.com/DmitriLezama/autograder/wiki/Workflow-for-Submission-Processing)
-* [Testing and Evaluation](https://github.com/DmitriLezama/autograder/wiki/Testing-and-Evaluation)
