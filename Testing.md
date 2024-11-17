@@ -41,7 +41,7 @@ public class ExecutionTimer {
 }
 ```
 
-Below is an example performance test for the GradingFacade's processSubmissions method (the system's main module, providing full-coverage testing):
+Below is an example performance test for the `GradingFacade`'s processSubmissions method (the system's main module, providing full-coverage testing):
 
 ```java
 public class FacadePerformanceTest {
