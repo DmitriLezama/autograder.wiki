@@ -17,7 +17,7 @@ The system's feedback indicates whether a test case **Pass** or **Fail** in the 
 
 
 ## Example of test weightings and feedback table:
-
+---
 CHATBOT GENERATOR
 | TEST                                      | RESULT|  MARKS  |
 | ------------------------------------------------- | ------- | 
@@ -28,6 +28,7 @@ CHATBOT GENERATOR
 | `Returns ‘Claude’ for code 4`             | Pass  |    1    |
 | `Returns ‘Solar’ for code 5`              | Pass  |    1    |
 | `Returns ‘ChatGPT-3.5’ for invalid codes` | Fail  |    1    |
+<br/>
 
 ## Test Example
 
