@@ -66,4 +66,4 @@ The **ChatBotGeneratorTest** class evaluates the functionality of the `generateC
 
 <br/>
 
-View a [full breakdown](https://drive.google.com/file/d/1HfvtviWnI9m0S_0H9ota2VuNMW8lvTHx/view?usp=sharing) of mark allocation with feedback.
+To view a sample feedback report, [click here](https://drive.google.com/file/d/1HfvtviWnI9m0S_0H9ota2VuNMW8lvTHx/view?usp=sharing).
