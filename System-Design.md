@@ -10,6 +10,22 @@ The system is built using a [layered architecture](https://miro.medium.com/v2/re
 
 ## Submission Grading
 
+**1. Submission Extraction**
+- The `SubmissionExtractor` class handles the extraction of submissions from the uploaded submission.zip file.
+- Submissions are extracted and organized into directories, each corresponding to an individual student's submission.
+
+**2. Submission Testing**
+- The `AssignmentTestRunner` class runs predefined test cases on each submission.
+- These tests evaluate the correctness and behavior of the code based on the assignment specifications.
+
+**3. Submission Grading**
+- The results of `AssignmentTestRunner` are passed to the `GradeFactory` where grades are allocated for each test case based on whether it passed or failed.
+- These grades are then stored in `AssignmentGrade` along with more descriptive feedback for if a test case passed or failed.
+- `StudentDetails` are also extracted from the submission and stored in an `AssignmentDetails` object with `AssignmentGrade`.
+
+**4. Feedback Generation**
+- The `PDFGenerator` class creates a detailed report for each submission using the `AssignmentDetails`. This report includes the the overall score obtained as well as detailed feedback on passed and failed test cases.
+
 ## Development Cycle
 
 This software system was developed using an iterative approach, organized into distinct phases: Development, Testing, and Refactoring.
