@@ -68,7 +68,7 @@ public class GradeFactory extends AbstractGradeFactory {
 
 ## Facade Pattern
 
-The [**Facade pattern**]("https://imgur.com/FMfTelD") is a _structural_ design pattern providing a high-level simple interface to complex subsystems and promoting loose coupling by hiding internal complexity, making subsystems easier to use. In this system, the pattern is used to simplify the interface provided to clients for processing submissions.
+The **[Facade pattern]("https://imgur.com/FMfTelD")** is a _structural_ design pattern providing a high-level simple interface to complex subsystems and promoting loose coupling by hiding internal complexity, making subsystems easier to use. In this system, the pattern is used to simplify the interface provided to clients for processing submissions.
 
 The `Facade` interface specifies the `processSubmissions(String zipFilePath)` method which accepts a path to a zip file containing submissions.
 
