@@ -37,3 +37,4 @@ This software system was developed using an iterative approach, organized into d
 Development and testing phases can occur in parallel, as long as interfaces are agreed upon and adhered to. Refactoring is typically done concurrently or one at a time, with careful attention to the main branch.
 
 For more details on this workflow, refer to our [internal docs](https://docs.google.com/document/d/1U_f2KmwbQ1FwOutIOmsL3G9XE6dF1APOnVC6Vo66Txo/edit?usp=sharing).
+The [JavaDocs](https://dmitrilezama.github.io/autograder/allclasses-index.html) provide additional in depth information on each class and interface in the system.
