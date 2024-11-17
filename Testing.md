@@ -1,7 +1,7 @@
 ## Getting Started
 
 ### Running Tests using the CLI
-1. Ensure Maven is installed on your system. See [installation guide](https://github.com/DmitriLezama/autograder/wiki/Installation-Guide).
+1. Ensure Maven is installed on your machine. See [installation guide](https://github.com/DmitriLezama/autograder/wiki/Installation-Guide).
 1. Navigate to the root directory of the project and run the following command in your terminal to execute the test suite:
 
 ```java
@@ -13,6 +13,8 @@ mvn test
 2. Ensure the [Test Runner for Java](https://marketplace.visualstudio.com/items?itemName=vscjava.vscode-java-test) extension is installed.
 3. Navigate to the Test Explorer or locate the desired test class in the project.
 4. Click on the Run Tests button to run the test suite or individual test.
+
+**For further information**, visit [Testing Java with Visual Studio Code](https://code.visualstudio.com/docs/java/java-testing).
 
 ## Test Suite
 
