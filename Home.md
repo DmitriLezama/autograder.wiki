@@ -34,3 +34,10 @@ Submissions must follow the exact naming convention, or they will receive a grad
 * Generates a PDF report with the test case results, marks awarded, and detailed error feedback for each student submission
 * The PDF is generated in the same output directory as the unzipped submission files
 * The PDF report is clear, concise and presents room for improvement on the submission
+
+**Java Documentation**
+
+For more information, the [JavaDocs](https://dmitrilezama.github.io/autograder/allclasses-index.html) provide more detail on each class and interface.
+
+
+
