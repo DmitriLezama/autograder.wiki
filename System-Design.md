@@ -30,9 +30,9 @@ The `PDFGenerator` class creates a detailed report for each submission using the
 
 This software system was developed using an iterative approach, organized into distinct phases: Development, Testing, and Refactoring.
 
-The **Development** phase focuses on introducing new functionality through extensions.  
-The **Testing** phase ensures the correctness and performance of pre-existing functionality.  
-The **Refactoring** phase aims to improve the modularity and extensibility of the codebase.
+- **Development** phases focuse on introducing new functionality through extensions.  
+- **Testing** phases ensure the correctness and performance of pre-existing functionality.  
+- **Refactoring** phases aim to improve the modularity and extensibility of the codebase.
 
 Development and testing phases can occur in parallel, as long as interfaces are agreed upon and adhered to. Refactoring is typically done concurrently or one at a time, with careful attention to the main branch.
 
