@@ -1,18 +1,12 @@
-# Grading Criteria and Rubric
-~5 main componentsnot 4~
-The grading system assesses student submissions by evaluating four main components: `ChatBot`, `ChatBotPlatform`, `ChatBotGenerator`, and `ChatBotSimulation`. Each component is allocated a specific number of marks and evaluated for correctness, functionality, and adherence to assignment specification.
+The grading system evaluates student submissions across five components: **ChatBot**, **ChatBotPlatform**, **ChatBotGenerator**, **ChatBotSimulation**, and **Program Quality**, with a total mark allocation as follows:
 
-## Grading Rubric
+-   **ChatBot**: 36 marks
+-   **ChatBotPlatform**: 20 marks
+-   **ChatBotGenerator**: 7 marks
+-   **ChatBotSimulation**: 12 marks
+-   **Program Quality**: 25 marks
 
-| Component         | Marks |
-|-------------------|-------|
-| ChatBot           | 36    |
-| ChatBotPlatform   | 20    |
-| ChatBotGenerator  | 7     |
-| ChatBotSimulation | 12    |
-| Program           | 25    |
-
-Each component is assessed based on weighted test cases, where marks are distributed based on key functional requirements.
+Marks are distributed based on correctness, functionality, and adherence to specifications, using weighted test cases for key functional requirements.
 
 ## Weighting Allocation
 ~Tooomuch yap~
