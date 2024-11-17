@@ -27,25 +27,28 @@ The **ChatBotGeneratorTest** class evaluates the functionality of the `generateC
 ### Test Breakdown
 
 1. **Static Method Check (1 Mark)**  
-   Ensures that `generateChatBotLLM` is declared as a static method.  
+   This test ensures that `generateChatBotLLM` is declared as a static method.  
    **Test**: `testMethodIsStatic_generateChatBotLLM()`  
    **Mark Allocation**: 1 mark for passing.
 
 2. **Invalid Codes (1 Mark)**  
-   Ensures invalid codes default to returning "ChatGPT-3.5." Passing this test earns 1 mark.  
-   **Test**: `testGenerateChatBotLLM_ReturnsChatGPT35ForInvalidCodes()`
+   This test checks that invalid codes default to returning "ChatGPT-3.5."  
+   **Test**: `testGenerateChatBotLLM_ReturnsChatGPT35ForInvalidCodes()`  
+   **Mark Allocation**: 1 mark for passing.
 
 3. **Valid Codes (5 Marks)**  
-   Verifies that valid chatbot codes return the correct chatbot names. Each successful test case earns 1 mark.  
+   This section verifies that valid chatbot codes return the correct chatbot names. Each successful test case earns 1 mark.  
    **Tests**:
-
     - `testGenerateChatBotLLM_ReturnsLLaMaForCode1()`
     - `testGenerateChatBotLLM_ReturnsMistral7BForCode2()`
     - `testGenerateChatBotLLM_ReturnsBardForCode3()`
     - `testGenerateChatBotLLM_ReturnsClaudeForCode4()`
-    - `testGenerateChatBotLLM_ReturnsSolarForCode5()`
+    - `testGenerateChatBotLLM_ReturnsSolarForCode5()`  
+      **Mark Allocation**: 1 mark for each passing test.
 
-Below is a visual mark allocation table with feedback:
+---
+
+### Mark Allocation Table
 
 | Test Case                                                | Marks | Feedback  |
 | -------------------------------------------------------- | ----- | --------- |
@@ -57,10 +60,3 @@ Below is a visual mark allocation table with feedback:
 | `testGenerateChatBotLLM_ReturnsSolarForCode5`            | 1     | Pass/Fail |
 | `testGenerateChatBotLLM_ReturnsChatGPT35ForInvalidCodes` | 1     | Pass/Fail |
 | **Total**                                                | **7** |           |
-
-## Example of Mark Allocation and Feedback
-
-~Summarize show tabular example~
-If the `ChatBotGeneratorTest` runs and the student’s submission passes four out of the five valid code tests, it would receive **4 out of the possible 5 marks** for that section. The report would indicate **"Pass"** for each successful test and **"Fail"** for the one that failed. These results are mapped in `feedbackMap` and used to generate a PDF report showing the marks and Pass/Fail status for each test.
-
-This approach gives students clear, objective feedback through Pass/Fail indicators, with detailed expectations in the PDF for further insight.
