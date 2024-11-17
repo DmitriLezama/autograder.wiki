@@ -1,13 +1,13 @@
 ![WhatsApp Image 2024-11-14 at 00 17 29_fe0fb949](https://github.com/user-attachments/assets/f464ee08-5096-42af-bddc-d53f85d4f9d1)
 
-### The Gophers team:
+### The Gophers team
 * Dmitri Lezama (Lead / Dev)
 * Felicia Chan (Dev / Testing)
 * Anderson Singh (Dev / Testing)
-* Brandon Chandoo (Dev / Docs) 
+* Brandon Chandoo (Testing / Docs) 
 * Keshan Williams (Testing / Docs) 
 ---
-### Project Scope:
+### Project Scope
 
 **Autograder features:**
 * Accepts a zipped file with zero or more student submissions as zipped files
