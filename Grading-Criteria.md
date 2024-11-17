@@ -9,14 +9,11 @@ The grading system evaluates student submissions across five components: **ChatB
 Marks are distributed based on correctness, functionality, and adherence to specifications, using weighted test cases for key functional requirements.
 
 ## Weighting Allocation
-
-~Tooomuch yap~
-Each grading class, such as `ChatBotGeneratorGrade`, uses an `allocateWeightings()` method to assign weightings to individual tests within that component. These weightings determine how much each test case contributes to the component’s total score. For example, critical functionality tests for `ChatBotGenerator`—like checking valid chatbot codes and response accuracy—are given proportionally higher weight.
+In each grading class, the `allocateWeightings()` method assigns weightings to individual tests. This determines how much each test case contributes to the component’s total score. Critical functionality tests are given proportionally higher weightings.
 
 ## Feedback Generation
+The system's feedback indicates whether a test case **Pass** or **Fail** in the pdf report. The `feedbackMap` in each grading class maps the marks earned and feedback explanation for each test case. 
 
-~ Tooo much yap but not bad explanation~
-In the current grading system, feedback is simplified to **"Pass"** or **"Fail"** results. If a test case passes, it is recorded as **"Pass"**; if it fails, it is recorded as **"Fail"** in the PDF report. The `feedbackMap` in each grading class simply stores the marks earned per test case, making it easy to track test outcomes without custom feedback explanations.
 
 > **Note**: Detailed explanations for each test case are provided in the accompanying PDF to help students understand what was required for each test.
 
