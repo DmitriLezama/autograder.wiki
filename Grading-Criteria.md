@@ -16,7 +16,18 @@ The `allocateWeightings()` method in each grading class assigns weightings to in
 The system's feedback indicates whether a test case **Pass** or **Fail** in the pdf report. The `feedbackMap` in each grading class maps the marks earned and feedback explanation for each test case. 
 
 
-> **Note**: Detailed explanations for each test case are provided in the accompanying PDF to help students understand what was required for each test.
+## Example of test weightings and feedback table:
+
+CHATBOT GENERATOR
+| TEST                                      | RESULT|  MARKS  |
+| ------------------------------------------------- | ------- | 
+| `generateChatBotLLM is static`            | Pass  |    1    |
+| `Returns ‘LLaMa’ for code 1`              | Fail  |    1    |
+| `Returns ‘Mistral7B’ for code 2`          | Pass  |    1    |
+| `Returns ‘Bard’ for code 3`               | Pass  |    1    |
+| `Returns ‘Claude’ for code 4`             | Pass  |    1    |
+| `Returns ‘Solar’ for code 5`              | Pass  |    1    |
+| `Returns ‘ChatGPT-3.5’ for invalid codes` | Fail  |    1    |
 
 ## Test Example
 
