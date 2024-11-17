@@ -37,7 +37,7 @@ Submissions must follow the exact naming convention, or they will receive a grad
 
 **Java Documentation**
 
-For more information, the [JavaDocs](https://dmitrilezama.github.io/autograder/allclasses-index.html) provide more detail on each class and interface.
+For more in-depth information on each class and interface in the project, the [JavaDocs](https://dmitrilezama.github.io/autograder/allclasses-index.html) provide more details on implementation.
 
 
 
