@@ -18,7 +18,7 @@ The system's feedback indicates whether a test case **Pass** or **Fail** in the 
 
 > **Note**: Detailed explanations for each test case are provided in the accompanying PDF to help students understand what was required for each test.
 
-## Example Test:
+## Test Example
 
 The **ChatBotGeneratorTest** class evaluates the functionality of the `generateChatBotLLM` method using a series of targeted test cases. Marks are allocated based on whether the method passes specific requirements, with feedback noted as "Pass" or "Fail."
 
