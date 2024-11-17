@@ -98,7 +98,7 @@ public class GradingFacade implements Facade {
 
 ## Strategy Pattern
 
-The **Strategy** pattern is a _behavioral_ design pattern that enables the selection of an algorithm's behaviour at runtime by encapsulating interchangeable algorithms. This pattern is used to load mark scheme weightings from a file, offering flexibility and enabling the system to be easily extended to support different file formats such as `.json`, ensuring adaptability and scalability.
+The [**Strategy pattern**](https://imgur.com/Yujgra8) is a _behavioral_ design pattern that enables the selection of an algorithm's behaviour at runtime by encapsulating interchangeable algorithms. This pattern is used to load mark scheme weightings from a file, offering flexibility and enabling the system to be easily extended to support different file formats such as `.json`, ensuring adaptability and scalability.
 
 The `MarkSchemeLoaderStrategy` interface defines the `loadWeightings()` method, specifying the contract for loading mark scheme weightings into a `Map<String, Map<String, Integer>>`.
 
