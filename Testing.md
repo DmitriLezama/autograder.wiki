@@ -1,5 +1,18 @@
 ## Getting Started
 
+### Running Tests using the CLI
+1. Navigate to the root directory of the project and run the following command in your terminal to execute all tests:
+
+```java
+mvn test
+```
+
+### Running Tests via the GUI
+1. Open the project in VS Code.
+2. Ensure the [Test Runner for Java](https://marketplace.visualstudio.com/items?itemName=vscjava.vscode-java-test) extension is installed.
+3. Navigate to the Test Explorer or locate the desired test class in the project.
+4. Click on the Run Tests button to run the test suite or individual test.
+
 ## Test Suite
 
 ## Unit Tests
