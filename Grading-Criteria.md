@@ -13,22 +13,8 @@ Marks are distributed based on correctness, functionality, and adherence to spec
 The `allocateWeightings()` method in each grading class assigns weightings to individual tests based on their importance, with critical functionality tests receiving higher weightings.
 
 ## Feedback Generation
+
 The system's feedback indicates whether a test case **Pass** or **Fail** in the pdf report. The `feedbackMap` in each grading class maps the marks earned and feedback explanation for each test case. 
-
-
-## Example of test weightings and feedback table:
----
-CHATBOT GENERATOR
-| TEST                                      | RESULT|  MARKS  |
-| ------------------------------------------------- | ------- | 
-| `generateChatBotLLM is static`            | Pass  |    1    |
-| `Returns ‘LLaMa’ for code 1`              | Fail  |    1    |
-| `Returns ‘Mistral7B’ for code 2`          | Pass  |    1    |
-| `Returns ‘Bard’ for code 3`               | Pass  |    1    |
-| `Returns ‘Claude’ for code 4`             | Pass  |    1    |
-| `Returns ‘Solar’ for code 5`              | Pass  |    1    |
-| `Returns ‘ChatGPT-3.5’ for invalid codes` | Fail  |    1    |
-<br/>
 
 ## Test Example
 
