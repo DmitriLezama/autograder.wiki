@@ -1,7 +1,8 @@
 ## Getting Started
 
 ### Running Tests using the CLI
-1. Navigate to the root directory of the project and run the following command in your terminal to execute all tests:
+1. Ensure Maven is installed on your system. See [installation guide](https://github.com/DmitriLezama/autograder/wiki/Installation-Guide).
+1. Navigate to the root directory of the project and run the following command in your terminal to execute the test suite:
 
 ```java
 mvn test
