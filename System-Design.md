@@ -20,7 +20,7 @@ The `AssignmentTestRunner` class runs predefined test cases on each submission. 
 
 **Submission Grading**
 
-The results from `AssignmentTestRunner` are passed to the `GradeFactory`, which allocates grades based on test case outcomes. These grades along with detailed feedback are stored in `AssignmentGrade`. `StudentDetails` are also extracted from the submission and stored in an `AssignmentDetails` object, along with the `AssignmentGrade`.
+The results from `AssignmentTestRunner` are passed to the `GradeFactory` to allocates grades. `AssignmentGrade` stores the grades along with detailed feedback. `StudentDetails` are extracted from the submission and stored in an `AssignmentDetails` object with `AssignmentGrade`.
 
 **Feedback Generation**
 
