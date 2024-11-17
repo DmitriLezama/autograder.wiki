@@ -8,7 +8,7 @@ The system is built using a [layered architecture](https://miro.medium.com/v2/re
 
 **Interfaces** serve as the abstraction layer, defining abstract contracts that enable loose coupling and provide necessary functionality. For example, the `TestRunner` interface outlines the required behaviors for any test runner implementation.
 
-## Submission Grading
+## Grading Processing
 
 **Submission Extraction**
 
