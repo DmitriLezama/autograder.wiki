@@ -9,7 +9,8 @@ The grading system evaluates student submissions across five components: **ChatB
 Marks are distributed based on correctness, functionality, and adherence to specifications, using weighted test cases for key functional requirements.
 
 ## Weighting Allocation
-In each grading class, the `allocateWeightings()` method assigns weightings to individual tests. This determines how much each test case contributes to the component’s total score. Critical functionality tests are given proportionally higher weightings.
+
+The `allocateWeightings()` method in each grading class assigns weightings to individual tests based on their importance, with critical functionality tests receiving higher weightings.
 
 ## Feedback Generation
 The system's feedback indicates whether a test case **Pass** or **Fail** in the pdf report. The `feedbackMap` in each grading class maps the marks earned and feedback explanation for each test case. 
