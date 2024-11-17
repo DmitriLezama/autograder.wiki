@@ -46,5 +46,3 @@ Submissions must follow the exact naming convention, or they will receive a grad
 * [System Design](https://github.com/DmitriLezama/autograder/wiki/System-Design)
 * [Workflow for Submission Processing](https://github.com/DmitriLezama/autograder/wiki/Workflow-for-Submission-Processing)
 * [Testing and Evaluation](https://github.com/DmitriLezama/autograder/wiki/Testing-and-Evaluation)
-
-[NEXT](https://github.com/DmitriLezama/autograder/wiki/Analysis)
