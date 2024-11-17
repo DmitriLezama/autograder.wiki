@@ -26,27 +26,28 @@ The **ChatBotGeneratorTest** class evaluates the functionality of the `generateC
 
 **Static Method Check (1 Mark)**
 
-This test ensures that `generateChatBotLLM` is declared as a static method.  
-**Test**: `testMethodIsStatic_generateChatBotLLM()`  
-**Mark Allocation**: 1 mark for passing.
+- `testMethodIsStatic_generateChatBotLLM()`
+
+**Purpose**: This test ensures that `generateChatBotLLM` is declared as a static method. <br/>
+**Mark Allocation**: 1 mark
 
 **Invalid Codes (1 Mark)**
 
-This test checks that invalid codes default to returning "ChatGPT-3.5."  
-**Test**: `testGenerateChatBotLLM_ReturnsChatGPT35ForInvalidCodes()`  
-**Mark Allocation**: 1 mark for passing.
+- `testGenerateChatBotLLM_ReturnsChatGPT35ForInvalidCodes()`
+
+**Purpose**: This test checks that invalid codes default to returning "ChatGPT-3.5." <br/>
+**Mark Allocation**: 1 mark.
 
 **Valid Codes (5 Marks)**
-
-This section verifies that valid chatbot codes return the correct chatbot names. Each successful test case earns 1 mark.  
-**Tests**:
-
+  
 -   `testGenerateChatBotLLM_ReturnsLLaMaForCode1()`
 -   `testGenerateChatBotLLM_ReturnsMistral7BForCode2()`
 -   `testGenerateChatBotLLM_ReturnsBardForCode3()`
 -   `testGenerateChatBotLLM_ReturnsClaudeForCode4()`
--   `testGenerateChatBotLLM_ReturnsSolarForCode5()`  
-    **Mark Allocation**: 1 mark for each passing test.
+-   `testGenerateChatBotLLM_ReturnsSolarForCode5()` 
+
+**Purpose**: This section verifies that valid chatbot codes return the correct chatbot names. Each successful test case earns 1 mark. <br/>
+**Mark Allocation**: 1 mark for each passing test.
 
 ---
 
