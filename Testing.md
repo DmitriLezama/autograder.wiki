@@ -18,6 +18,12 @@ mvn test
 
 ## Test Suite
 
+The test suite comprises of unit and performance test for the `CompileCommand`, `Facade`, `Grade`, `PDF`, `MarkSchemeLoader` and `TestRunner` interfaces along with the `GradeFactory` and `SubmissionExtractor` classes.
+
+The test suite focuses on validating the interfaces of the application rather than their specific implementations. This ensures that the tests are independent of any particular implementation. As a result, the tests focus on verifying the expected behaviours and adhering to the contracts defined by the interfaces.
+
+Furthermore, the test suite is designed for full coverage, ensuring every method and edge case defined in the interfaces is rigorously tested. This approach provides confidence in the stability and correctness of the codebase.
+
 ## Unit Tests
 
 The AutoGrader supports full coverage testing across all interfaces using JUnit 4. Unit tests validate individual components in isolation, ensuring they perform as expected.
