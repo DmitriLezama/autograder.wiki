@@ -16,7 +16,7 @@ This system implements the following patterns:
 
 ## Factory Pattern
 
-The [**Factory** pattern](https://imgur.com/K9kjljK) is a _creational_ design pattern that provides an interface for creating objects while allowing subclasses to alter the type of objects created. This pattern is used to dynamically create `Grade` objects, offering flexibility in handling different grade types and reducing tight coupling with business logic.
+The [**Factory pattern**](https://imgur.com/K9kjljK) is a _creational_ design pattern that provides an interface for creating objects while allowing subclasses to alter the type of objects created. This pattern is used to dynamically create `Grade` objects, offering flexibility in handling different grade types and reducing tight coupling with business logic.
 
 In this context, the `Factory` interface specifies the methods `createItems(List<Result> results)` and `createItem(Result result, int index)`, which accept JUnit results and return a list and an individual item of type `T`, respectively.
 
@@ -144,7 +144,7 @@ public class GradeConfigLoader {
 
 ## Command Pattern
 
-The [**Command** pattern](https://imgur.com/gdh524m) is a _behavioural_ design pattern that encapsulates compilation requests as objects, with different commands handling specific file types (e.g., `.java`). This allows for flexible parameterization and execution of compilation operations.
+The [**Command pattern**](https://imgur.com/gdh524m) is a _behavioural_ design pattern that encapsulates compilation requests as objects, with different commands handling specific file types (e.g., `.java`). This allows for flexible parameterization and execution of compilation operations.
 
 The `CompileCommand` interface specifies the `compile()` method, returning a `boolean` to indicate success or failure and allowing for implementations which compile different file types.
 
@@ -191,7 +191,7 @@ public class JavaCompileCommand implements CompileCommand {
 
 ## Template Pattern
 
-The [**Template** pattern](https://imgur.com/Z0TJ0Tn) is a _behavioural_ design pattern that defines the program skeleton of an algorithm in an operation, deferring some steps to subclasses. Letting subclasses redefine steps of an algorithm without changing its structure. In this system the pattern is used define a template for each type of grade for a submission.
+The [**Template pattern**](https://imgur.com/Z0TJ0Tn) is a _behavioural_ design pattern that defines the program skeleton of an algorithm in an operation, deferring some steps to subclasses. Letting subclasses redefine steps of an algorithm without changing its structure. In this system the pattern is used define a template for each type of grade for a submission.
 
 `GradeTemplate` is an abstract class which implements the `Grade` interface, providing a common structure for grading implementations. It defines shared behaviours such as handling test marks, feedback, and total marks. The class implements `setMarksEarned(Result result)` while allowing the subclasses to provide the specific implementation of `allocateWeightings()` and `allocateFeedback()`.
 
