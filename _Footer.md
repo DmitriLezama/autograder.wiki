@@ -1,1 +1,1 @@
-[NEXT](https://github.com/DmitriLezama/autograder/wiki/Analysis)
+[NEXT](https://github.com/DmitriLezama/autograder/wiki/Design)
