@@ -1,5 +1,4 @@
-## Key Layers in the Architecture
-
+## System Architecture
 ### 1. Structures
 - **Description:** Corresponds to the **Domain Layer** or **Data Layer** in Domain-Driven Design (DDD).
 - **Responsibility:** Holds the state and entities of the application.
@@ -14,3 +13,9 @@
 - **Description:** Matches the **Contract Layer** in an API-driven architecture or the **Abstraction Layer**.
 - **Responsibility:** Defines abstract contracts to promote loose coupling.
 - **Examples:** Repositories, Service Interfaces, Dependency Injection points.
+
+
+## Submission Grading
+
+
+## Development Cycle
