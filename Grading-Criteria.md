@@ -18,39 +18,44 @@ In the current grading system, feedback is simplified to **"Pass"** or **"Fail"*
 
 > **Note**: Detailed explanations for each test case are provided in the accompanying PDF to help students understand what was required for each test.
 
+## Example Test: `ChatBotGeneratorTest`
 
+The **ChatBotGeneratorTest** class evaluates the functionality of the `generateChatBotLLM` method using a series of targeted test cases. Marks are allocated based on whether the method passes specific requirements, with feedback noted as "Pass" or "Fail."
 
+### Test Breakdown
 
-## Example Walkthrough: `ChatBotGeneratorTest` and Marks Allocation
-~~Summarize and add a table showing mark breakdown~~
-The `ChatBotGeneratorTest` class demonstrates how the grading and marking process works. Here’s a breakdown of how marks are allocated based on test outcomes:
+1. **Static Method Check (1 Mark)**  
+   Ensures that `generateChatBotLLM` is declared as a static method.  
+   **Test**: `testMethodIsStatic_generateChatBotLLM()`  
+   **Mark Allocation**: 1 mark for passing.
 
-### 1. Static Method Check (1 mark)
+2. **Invalid Codes (1 Mark)**  
+   Ensures invalid codes default to returning "ChatGPT-3.5." Passing this test earns 1 mark.  
+   **Test**: `testGenerateChatBotLLM_ReturnsChatGPT35ForInvalidCodes()`
 
-- **Test**: `testMethodIsStatic_generateChatBotLLM()`
-- **Description**: Checks if `generateChatBotLLM` is a static method.
-- **Marks Allocation**: Passing this test earns **1 mark**. If it fails, **0 marks** are awarded, and **"Fail"** is noted in the feedback.
+3. **Valid Codes (5 Marks)**  
+   Verifies that valid chatbot codes return the correct chatbot names. Each successful test case earns 1 mark.  
+   **Tests**:
 
-### 2. Valid Codes (5 marks)
+    - `testGenerateChatBotLLM_ReturnsLLaMaForCode1()`
+    - `testGenerateChatBotLLM_ReturnsMistral7BForCode2()`
+    - `testGenerateChatBotLLM_ReturnsBardForCode3()`
+    - `testGenerateChatBotLLM_ReturnsClaudeForCode4()`
+    - `testGenerateChatBotLLM_ReturnsSolarForCode5()`
 
-- **Tests**:
-  - `testGenerateChatBotLLM_ReturnsLLaMaForCode1()`
-  - `testGenerateChatBotLLM_ReturnsMistral7BForCode2()`
-  - `testGenerateChatBotLLM_ReturnsBardForCode3()`
-  - `testGenerateChatBotLLM_ReturnsClaudeForCode4()`
-  - `testGenerateChatBotLLM_ReturnsSolarForCode5()`
-- **Description**: Verifies that each valid chatbot code returns the correct chatbot name.
-- **Marks Allocation**: Each of these methods checks if `generateChatBotLLM` returns the expected chatbot name. Passing each test awards a portion of the **5 marks** (e.g., **1 mark** per valid code). Failure results in **0 marks** for that test, with **"Fail"** noted in the feedback.
+### Mark Allocation Table
 
-### 3. Invalid Codes (1 mark)
+| Test Case                                                | Marks | Feedback  |
+| -------------------------------------------------------- | ----- | --------- |
+| `testMethodIsStatic_generateChatBotLLM`                  | 1     | Pass/Fail |
+| `testGenerateChatBotLLM_ReturnsLLaMaForCode1`            | 1     | Pass/Fail |
+| `testGenerateChatBotLLM_ReturnsMistral7BForCode2`        | 1     | Pass/Fail |
+| `testGenerateChatBotLLM_ReturnsBardForCode3`             | 1     | Pass/Fail |
+| `testGenerateChatBotLLM_ReturnsClaudeForCode4`           | 1     | Pass/Fail |
+| `testGenerateChatBotLLM_ReturnsSolarForCode5`            | 1     | Pass/Fail |
+| `testGenerateChatBotLLM_ReturnsChatGPT35ForInvalidCodes` | 1     | Pass/Fail |
+| **Total**                                                | **7** |           |
 
-- **Test**: `testGenerateChatBotLLM_ReturnsChatGPT35ForInvalidCodes()`
-- **Description**: Verifies that invalid codes return the default chatbot, "ChatGPT-3.5."
-- **Marks Allocation**: Passing this test awards **1 mark**. If it fails, **0 marks** are awarded, and **"Fail"** is recorded.
-
-### Helper Method: `assertChatBotResponse`
-
-The `assertChatBotResponse()` method centralizes response assertions for valid codes, streamlining test case management and improving clarity.
 
 ## Example of Mark Allocation and Feedback
 ~Summarize show tabular example~
