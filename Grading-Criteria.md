@@ -46,8 +46,6 @@ The **ChatBotGeneratorTest** class evaluates the functionality of the `generateC
     - `testGenerateChatBotLLM_ReturnsSolarForCode5()`  
       **Mark Allocation**: 1 mark for each passing test.
 
----
-
 ### Mark Allocation Table
 
 | Test Case                                                | Marks | Feedback  |
