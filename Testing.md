@@ -4,8 +4,24 @@
 
 ## Unit Tests
 
+The AutoGrader supports full coverage testing across all interfaces using JUnit 4. Unit tests validate individual components in isolation, ensuring they perform as expected.
 
-## Performance Tests
+Below is an example of a unit test for the `TestRunner` interface:
+
+```java
+public class TestRunnerTest {
+    @Test
+    public void testRunAllTests() {
+        TestRunner<?> testRunner = new AssignmentTestRunner();
+        List<?> results = testRunner.runAllTests();
+        for (var result : results) {
+            Assert.assertTrue(result != null);
+        }
+    }
+}
+```
+
+## Performance Test
 
 Full coverage testing across the test suite measures the execution time of processes/methods and compares them against the performance limits defined in TestConstants (in ms).
 
@@ -25,7 +41,7 @@ public class ExecutionTimer {
 }
 ```
 
-Below is an example of a performance test for the GradingFacade's processSubmissions method (the GradingFacade is the system's main module, so this is a full-coverage system performance test):
+Below is an example performance test for the GradingFacade's processSubmissions method (the system's main module, providing full-coverage testing):
 
 ```java
 public class FacadePerformanceTest {
