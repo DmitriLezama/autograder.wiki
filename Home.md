@@ -35,7 +35,7 @@ Submissions must follow the exact naming convention, or they will receive a grad
 * The PDF is generated in the same output directory as the unzipped submission files
 * The PDF report is clear, concise and presents room for improvement on the submission
 
-**Java Documentation**
+### Java Documentation
 
 For more in-depth information on each class and interface in the project, the [JavaDocs](https://dmitrilezama.github.io/autograder/allclasses-index.html) provide more details on implementation.
 
