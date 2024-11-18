@@ -1,7 +1,6 @@
 ## Class Diagram
 
-![ClassDiagram drawio](https://github.com/user-attachments/assets/0ec9466f-9664-4aa9-a442-8ace76814699)
-
+![Gopher's Class Diagram for Autograder](https://github.com/user-attachments/assets/6a405e23-8f69-4c49-8b01-5dc2ad8e9065)
 
 ## SOLID Principles
  
