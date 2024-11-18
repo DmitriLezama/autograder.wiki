@@ -1,6 +1,6 @@
 ## Class Diagram
 
-![Gopher's Class Diagram for Autograder](https://github.com/user-attachments/assets/6a405e23-8f69-4c49-8b01-5dc2ad8e9065)
+![Gopher's Class Diagram for Autograder](https://github.com/user-attachments/assets/dcaa3534-f669-47ae-834e-b77a4f96618d)
 
 ## SOLID Principles
  
