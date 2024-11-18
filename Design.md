@@ -1,5 +1,6 @@
 ## Class Diagram
-[to be added]
+
+![ClassDiagram drawio](https://github.com/user-attachments/assets/be6466fd-367c-4c8b-8f26-73d58cd793a6)
 
 ## SOLID Principles
  
