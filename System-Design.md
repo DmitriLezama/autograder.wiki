@@ -12,7 +12,7 @@ The system is built using a [layered architecture](https://miro.medium.com/v2/re
 
 **Submission Extraction**
 
-The `SubmissionExtractor` class handles the extraction of submissions from the uploaded `submission.zip` file. The submissions are extracted and organized into directories, each corresponding to an individual student's submission..
+The `SubmissionExtractor` class handles the extraction of submissions from the uploaded `submission.zip` file. The submissions are extracted and organized into directories, each corresponding to an individual student's submission.
 
 **Submission Testing**
 
