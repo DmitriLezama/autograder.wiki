@@ -30,6 +30,7 @@ The AutoGrader supports full coverage testing across all interfaces using JUnit 
 
 Below is an example of a unit test for the `TestRunner` interface:
 
+
 ```java
 public class TestRunnerTest {
     @Test
@@ -48,6 +49,8 @@ public class TestRunnerTest {
 Full coverage testing across the test suite measures the execution time of processes/methods and compares them against the performance limits defined in TestConstants (in ms).
 
 This is achieved using an in-house microframework, ExecutionTimer, developed for precise performance analysis.
+
+
 
 ```java
 public class ExecutionTimer {
@@ -84,3 +87,6 @@ public class FacadePerformanceTest {
     }
 }
 ```
+
+
+Java documentation: [`Java Docs`](https://dmitrilezama.github.io/autograder/index.html)
