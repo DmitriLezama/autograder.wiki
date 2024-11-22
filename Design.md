@@ -35,3 +35,5 @@ The ISP emphasizes that interfaces should not force subtypes to implement method
 **Dependency Inversion Principle:**
 
 The DIP states that low level modules should not depend on high level modules but rather they should both depend on abstractions. All implemented modules depend on interfaces which acts as the abstraction between module levels. Additionally, the DIP states that abstractions should not depend on details but details should depend on abstractions. The system's interfaces are carefully defined to specify necessary behaviors and the corresponding implementations must adhere to these abstractions.
+
+Java docs: https://dmitrilezama.github.io/autograder/index.html
