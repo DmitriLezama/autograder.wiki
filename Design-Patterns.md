@@ -28,6 +28,7 @@ public interface Factory<T> {
 ```
 
 `AbstractGradeFactory` is an abstract class that implements the `Factory`. It provides a default implementation for creating a list of `Grade` type objects via `createItems`, while leaving `createItem` to be defined by its subclasses for grade specification.
+
 Javadocs: [`AbstractGradeFactory`](https://dmitrilezama.github.io/autograder/com/gophers/structures/factory/AbstractGradeFactory.html)
 
 ```java
@@ -46,6 +47,7 @@ public abstract class AbstractGradeFactory implements Factory<Grade> {
 
 
 `GradeFactory` extends `AbstractGradeFactory`, implementing the grade specification logic. The `createItem` method utilises a `switch` statement to map each index to a specific grade type.
+
 Javadocs: [`GradeFactory`](https://dmitrilezama.github.io/autograder/com/gophers/structures/factory/GradeFactory.html)
 
 ```java
@@ -75,6 +77,7 @@ public class GradeFactory extends AbstractGradeFactory {
 The [**Facade pattern**](https://imgur.com/FMfTelD) is a _structural_ design pattern providing a high-level simple interface to complex subsystems and promoting loose coupling by hiding internal complexity, making subsystems easier to use. In this system, the pattern is used to simplify the interface provided to clients for processing submissions.
 
 The `Facade` interface specifies the `processSubmissions(String zipFilePath)` method which accepts a path to a zip file containing submissions.
+
 Javadocs: [`Facade`](https://dmitrilezama.github.io/autograder/com/gophers/interfaces/Facade.html)
 
 ```java
@@ -85,6 +88,7 @@ public interface Facade {
 
 The `GradingFacade` class implements `Facade`, providing a streamlined interface for submission processing. The implementation handles the entire workflow by extracting the zip file at the provided path, resetting the Singleton submission instance, grading submissions, report generation, and displaying processing results to a terminal.
 
+Javadocs: [`GradingFacade`](https://dmitrilezama.github.io/autograder/com/gophers/services/handlers/GradingFacade.html)
 
 ```java
 public class GradingFacade implements Facade {
@@ -108,6 +112,8 @@ The [**Strategy pattern**](https://imgur.com/Yujgra8) is a _behavioral_ design p
 
 The `MarkSchemeLoaderStrategy` interface defines the `loadWeightings()` method, specifying the contract for loading mark scheme weightings into a `Map<String, Map<String, Integer>>`.
 
+Javadocs: [`MarkSchemeLoaderStrategy`](https://dmitrilezama.github.io/autograder/com/gophers/interfaces/MarkSchemeLoaderStrategy.html)
+
 ```java
 public interface MarkSchemeLoaderStrategy {
     public abstract Map<String, Map<String, Integer>> loadWeightings();
@@ -115,6 +121,8 @@ public interface MarkSchemeLoaderStrategy {
 ```
 
 The `MarkSchemeLoader` implements this interface, using a `Yaml` utility class to load weightings from a `.yaml` file into a `Map<String, Map<String, Integer>>`.
+
+Javadocs: [`MarkSchemeLoader`](https://dmitrilezama.github.io/autograder/com/gophers/services/helpers/MarkSchemeLoader.html)
 
 ```java
 public class MarkSchemeLoader implements MarkSchemeLoaderStrategy {
@@ -132,6 +140,8 @@ public class MarkSchemeLoader implements MarkSchemeLoaderStrategy {
 ```
 
 The `GradeConfigLoader` class acts as the context, selecting and executing the appropriate `MarkSchemeLoaderStrategy` to load mark scheme weightings.
+
+Javadocs: [`GradeConfigLoader`](https://dmitrilezama.github.io/autograder/com/gophers/services/handlers/GradeConfigLoader.html)
 
 ```java
 public class GradeConfigLoader {
@@ -154,6 +164,8 @@ The [**Command pattern**](https://imgur.com/gdh524m) is a _behavioural_ design p
 
 The `CompileCommand` interface specifies the `compile()` method, returning a `boolean` to indicate success or failure and allowing for implementations which compile different file types.
 
+Javadocs: [`CompileCommand`](https://dmitrilezama.github.io/autograder/com/gophers/interfaces/CompileCommand.html)
+
 ```java
 public interface CompileCommand {
     public abstract boolean compile();
@@ -161,6 +173,8 @@ public interface CompileCommand {
 ```
 
 The `JavaCompileCommand` class implements `CompileCommand` to compile `.java` files. It validates the Java compiler and submission directory, collects all `.java` files, and executes compilation with the submission directory in classpath. The `compile()` method returns `true` if the compiler's execution is successful (returns zero), `false` otherwise.
+
+Javadocs: [`JavaCompileCommand`](https://dmitrilezama.github.io/autograder/com/gophers/services/helpers/JavaCompileCommand.html)
 
 ```java
 public class JavaCompileCommand implements CompileCommand {
@@ -200,6 +214,8 @@ public class JavaCompileCommand implements CompileCommand {
 The [**Template pattern**](https://imgur.com/Z0TJ0Tn) is a _behavioural_ design pattern that defines the program skeleton of an algorithm in an operation, deferring some steps to subclasses. Letting subclasses redefine steps of an algorithm without changing its structure. In this system the pattern is used define a template for each type of grade for a submission.
 
 `GradeTemplate` is an abstract class which implements the `Grade` interface, providing a common structure for grading implementations. It defines shared behaviours such as handling test marks, feedback, and total marks. The class implements `setMarksEarned(Result result)` while allowing the subclasses to provide the specific implementation of `allocateWeightings()` and `allocateFeedback()`.
+
+Javadocs: [`GradeTemplate`](https://dmitrilezama.github.io/autograder/com/gophers/structures/grades/GradeTemplate.html)
 
 ```java
 public abstract class GradeTemplate implements Grade {
@@ -248,6 +264,8 @@ public abstract class GradeTemplate implements Grade {
 ```
 
 Subclasses of `GradeTemplate` implement the abstract methods `allocateWeightings()` and `allocateFeedback()` differently. The `ChatBotGrade` class extends `GradeTemplate` and implements the abstract method as shown.
+
+Javadocs: [`ChatBotGrade`](https://dmitrilezama.github.io/autograder/com/gophers/structures/grades/ChatBotGrade.html)
 
 ```java
 public class ChatBotGrade extends GradeTemplate {
