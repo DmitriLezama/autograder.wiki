@@ -28,6 +28,7 @@ public interface Factory<T> {
 ```
 
 `AbstractGradeFactory` is an abstract class that implements the `Factory`. It provides a default implementation for creating a list of `Grade` type objects via `createItems`, while leaving `createItem` to be defined by its subclasses for grade specification.
+Javadocs: [`AbstractGradeFactory`](https://dmitrilezama.github.io/autograder/com/gophers/structures/factory/AbstractGradeFactory.html)
 
 ```java
 public abstract class AbstractGradeFactory implements Factory<Grade> {
@@ -41,10 +42,11 @@ public abstract class AbstractGradeFactory implements Factory<Grade> {
     public abstract Grade createItem(Result result, int index);
 }
 ```
-Javadocs: [`AbstractGradeFactory`](https://dmitrilezama.github.io/autograder/com/gophers/structures/factory/AbstractGradeFactory.html)
+
 
 
 `GradeFactory` extends `AbstractGradeFactory`, implementing the grade specification logic. The `createItem` method utilises a `switch` statement to map each index to a specific grade type.
+Javadocs: [`GradeFactory`](https://dmitrilezama.github.io/autograder/com/gophers/structures/factory/GradeFactory.html)
 
 ```java
 public class GradeFactory extends AbstractGradeFactory {
@@ -73,6 +75,7 @@ public class GradeFactory extends AbstractGradeFactory {
 The [**Facade pattern**](https://imgur.com/FMfTelD) is a _structural_ design pattern providing a high-level simple interface to complex subsystems and promoting loose coupling by hiding internal complexity, making subsystems easier to use. In this system, the pattern is used to simplify the interface provided to clients for processing submissions.
 
 The `Facade` interface specifies the `processSubmissions(String zipFilePath)` method which accepts a path to a zip file containing submissions.
+Javadocs: [`Facade`](https://dmitrilezama.github.io/autograder/com/gophers/interfaces/Facade.html)
 
 ```java
 public interface Facade {
@@ -81,6 +84,7 @@ public interface Facade {
 ```
 
 The `GradingFacade` class implements `Facade`, providing a streamlined interface for submission processing. The implementation handles the entire workflow by extracting the zip file at the provided path, resetting the Singleton submission instance, grading submissions, report generation, and displaying processing results to a terminal.
+
 
 ```java
 public class GradingFacade implements Facade {
