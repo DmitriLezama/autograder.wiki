@@ -32,6 +32,7 @@ public interface Factory<T> {
 Javadocs: [`AbstractGradeFactory`](https://dmitrilezama.github.io/autograder/com/gophers/structures/factory/AbstractGradeFactory.html)
 
 ```java
+//Written by Dmitri
 public abstract class AbstractGradeFactory implements Factory<Grade> {
     public List<Grade> createItems(List<Result> results) {
         List<Grade> grades = new ArrayList<>();
@@ -51,6 +52,7 @@ public abstract class AbstractGradeFactory implements Factory<Grade> {
 Javadocs: [`GradeFactory`](https://dmitrilezama.github.io/autograder/com/gophers/structures/factory/GradeFactory.html)
 
 ```java
+//Written by Dmitri
 public class GradeFactory extends AbstractGradeFactory {
     @Override
     public Grade createItem(Result result, int index) {
@@ -81,6 +83,7 @@ The `Facade` interface specifies the `processSubmissions(String zipFilePath)` me
 Javadocs: [`Facade`](https://dmitrilezama.github.io/autograder/com/gophers/interfaces/Facade.html)
 
 ```java
+//Written by Dmitri
 public interface Facade {
     public void processSubmissions(String zipFilePath);
 }
@@ -91,6 +94,7 @@ The `GradingFacade` class implements `Facade`, providing a streamlined interface
 Javadocs: [`GradingFacade`](https://dmitrilezama.github.io/autograder/com/gophers/services/handlers/GradingFacade.html)
 
 ```java
+// Written by Dmitri
 public class GradingFacade implements Facade {
     private final AbstractGradeFactory gradeFactory = new GradeFactory();
     private final PDF pdf = new PDFGenerator();
@@ -115,6 +119,7 @@ The `MarkSchemeLoaderStrategy` interface defines the `loadWeightings()` method, 
 Javadocs: [`MarkSchemeLoaderStrategy`](https://dmitrilezama.github.io/autograder/com/gophers/interfaces/MarkSchemeLoaderStrategy.html)
 
 ```java
+// Written by Dmitri
 public interface MarkSchemeLoaderStrategy {
     public abstract Map<String, Map<String, Integer>> loadWeightings();
 }
@@ -125,6 +130,7 @@ The `MarkSchemeLoader` implements this interface, using a `Yaml` utility class t
 Javadocs: [`MarkSchemeLoader`](https://dmitrilezama.github.io/autograder/com/gophers/services/helpers/MarkSchemeLoader.html)
 
 ```java
+//Written by Dmitri, Brandon
 public class MarkSchemeLoader implements MarkSchemeLoaderStrategy {
     public Map<String, Map<String, Integer>> loadWeightings() {
         try (InputStream inputStream = getClass().getClassLoader().getResourceAsStream(Constants.MARK_SCHEME)) {
@@ -144,6 +150,7 @@ The `GradeConfigLoader` class acts as the context, selecting and executing the a
 Javadocs: [`GradeConfigLoader`](https://dmitrilezama.github.io/autograder/com/gophers/services/handlers/GradeConfigLoader.html)
 
 ```java
+//Written by Dmitri
 public class GradeConfigLoader {
     private static final Map<String, Map<String, Integer>> weightings;
     private static final MarkSchemeLoaderStrategy markScheme = new MarkSchemeLoader();
@@ -167,6 +174,7 @@ The `CompileCommand` interface specifies the `compile()` method, returning a `bo
 Javadocs: [`CompileCommand`](https://dmitrilezama.github.io/autograder/com/gophers/interfaces/CompileCommand.html)
 
 ```java
+// Written by Dmitri
 public interface CompileCommand {
     public abstract boolean compile();
 }
@@ -177,6 +185,7 @@ The `JavaCompileCommand` class implements `CompileCommand` to compile `.java` fi
 Javadocs: [`JavaCompileCommand`](https://dmitrilezama.github.io/autograder/com/gophers/services/helpers/JavaCompileCommand.html)
 
 ```java
+// Written by Dmitri
 public class JavaCompileCommand implements CompileCommand {
     @Override
     public boolean compile() {
@@ -218,6 +227,7 @@ The [**Template pattern**](https://imgur.com/Z0TJ0Tn) is a _behavioural_ design 
 Javadocs: [`GradeTemplate`](https://dmitrilezama.github.io/autograder/com/gophers/structures/grades/GradeTemplate.html)
 
 ```java
+// Written by Dmitri, Felicia
 public abstract class GradeTemplate implements Grade {
     protected Map<String, Integer> testMarks;
     protected Map<String, Integer> feedbackMap;
@@ -268,6 +278,7 @@ Subclasses of `GradeTemplate` implement the abstract methods `allocateWeightings
 Javadocs: [`ChatBotGrade`](https://dmitrilezama.github.io/autograder/com/gophers/structures/grades/ChatBotGrade.html)
 
 ```java
+// Written by Felicia, Dmitri
 public class ChatBotGrade extends GradeTemplate {
 	private static final int totalMarks = Constants.CHATBOT_GRADE_TOTAL_MARKS;
 
