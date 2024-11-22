@@ -41,6 +41,8 @@ public abstract class AbstractGradeFactory implements Factory<Grade> {
     public abstract Grade createItem(Result result, int index);
 }
 ```
+Javadocs: [`AbstractGradeFactory`](https://dmitrilezama.github.io/autograder/com/gophers/structures/factory/AbstractGradeFactory.html)
+
 
 `GradeFactory` extends `AbstractGradeFactory`, implementing the grade specification logic. The `createItem` method utilises a `switch` statement to map each index to a specific grade type.
 
