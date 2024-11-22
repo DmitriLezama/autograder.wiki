@@ -21,6 +21,7 @@ The [**Factory pattern**](https://imgur.com/K9kjljK) is a _creational_ design pa
 In this context, the `Factory` interface specifies the methods `createItems(List<Result> results)` and `createItem(Result result, int index)`, which accept JUnit results and return a list and an individual item of type `T`, respectively.
 
 ```java
+// Written by Dmitri
 public interface Factory<T> {
     public abstract List<T> createItems(List<Result> results);
     public abstract T createItem(Result result, int index);
