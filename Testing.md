@@ -54,7 +54,7 @@ This is achieved using an in-house microframework, ExecutionTimer, developed for
 
 
 ```java
-// Written by Felicia,Dmitri
+// Written by Felicia Chan, Dmitri Lezama
 public class ExecutionTimer {
     public static <T> PerformanceTestResult testExecutionTime(Runnable task, long threshold, String testName) {
         long startTime = System.nanoTime();
@@ -71,7 +71,7 @@ public class ExecutionTimer {
 Below is an example performance test for the `GradingFacade`'s processSubmissions method (the system's main module, providing full-coverage testing):
 
 ```java
-// Written by Dmitri, Felicia 
+// Written by Dmitri Lezama, Felicia Chan
 public class FacadePerformanceTest {
     private static final PrintStream originalOut = System.out;
 
